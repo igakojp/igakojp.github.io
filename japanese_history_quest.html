@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1d">
+<title>HISTORY QUEST — 日本史テスト勉強</title>
+<style>
+:root{--bg:#080d1d;--panel:#111a30;--panel2:#17233e;--line:#293a5d;--text:#eef4ff;--muted:#9aaccb;--cyan:#58e1f5;--blue:#7489ff;--purple:#b38cff;--good:#69e5ae;--bad:#ff718b;--gold:#ffd36d;--shadow:0 18px 50px #0007}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#172c53 0,transparent 38%),radial-gradient(ellipse at 90% 18%,#20224a 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans JP",Meiryo,sans-serif;line-height:1.65}button,input{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1180px;margin:auto;padding:24px 22px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#081226;font-weight:1000;font-size:21px;box-shadow:0 0 28px #58e1f544}.brandname{font-weight:900;letter-spacing:.12em;font-size:15px}.brandname small{display:block;color:var(--muted);font-size:10px;letter-spacing:.15em;font-weight:700}.topstats{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#101a2eaa;border-radius:999px;padding:7px 12px;color:#cbd8f3;font-size:12px}.chip strong{color:var(--cyan)}.nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px;padding:6px;border:1px solid var(--line);border-radius:16px;background:#0d1528cc}.nav button{border:0;background:transparent;color:var(--muted);border-radius:11px;padding:10px 15px;font-weight:800;font-size:13px}.nav button.active,.nav button:hover{background:#1b2a4b;color:var(--text)}.view{display:none}.view.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border:1px solid #344b77;border-radius:25px;padding:34px;background:linear-gradient(120deg,#142a4cdd,#1c1b43dd);box-shadow:var(--shadow);min-height:260px}.hero:after{content:"日本史";position:absolute;right:28px;bottom:-45px;color:#ffffff08;font-size:130px;font-weight:1000;letter-spacing:-.08em;pointer-events:none}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:.2em}.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.2;margin:10px 0 12px;letter-spacing:.02em}.hero p{max-width:660px;color:#bac9e6;margin:0 0 22px}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid #46618f;background:#1a2c4c;border-radius:13px;padding:12px 17px;font-weight:850;transition:.18s;box-shadow:0 5px 18px #0002}.btn:hover{transform:translateY(-2px);filter:brightness(1.13)}.btn.primary{border:0;background:linear-gradient(110deg,var(--cyan),#8f9cff);color:#071226}.btn.secondary{background:#17233e}.btn.ghost{background:transparent;border-color:var(--line);color:#c2d0eb}.btn.small{padding:8px 12px;font-size:12px}.statsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat{border:1px solid var(--line);background:linear-gradient(145deg,#121d34,#0f182b);border-radius:17px;padding:16px}.stat .label{font-size:11px;color:var(--muted);font-weight:800}.stat .value{font-size:25px;font-weight:950;margin-top:5px}.stat .sub{font-size:11px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.panel{border:1px solid var(--line);background:linear-gradient(145deg,#121d34ee,#0f172aee);border-radius:19px;padding:19px;box-shadow:0 10px 28px #0002}.panel h2,.panel h3{margin:0 0 12px}.panel h2{font-size:17px}.panel h3{font-size:14px}.muted{color:var(--muted)}.progress{height:9px;border-radius:20px;background:#263552;overflow:hidden}.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:20px;transition:width .4s}.era-row{display:grid;grid-template-columns:110px 1fr 42px;gap:9px;align-items:center;margin:11px 0;font-size:12px}.era-row .progress{height:7px}.era-row .pct{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.mini-list{display:grid;gap:9px}.mini-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #253653;font-size:12px}.mini-item:last-child{border-bottom:0}.tag{display:inline-flex;align-items:center;border:1px solid #42567e;border-radius:999px;padding:3px 8px;color:#c7d8f3;font-size:10px;font-weight:800}.tag.cyan{color:var(--cyan);border-color:#397b8c}.tag.gold{color:var(--gold);border-color:#806a3c}.tag.good{color:var(--good);border-color:#347b60}.tag.bad{color:var(--bad);border-color:#804252}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:6px 0 16px}.sectionhead h1{margin:0;font-size:26px}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}.quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.quiz-progress{flex:1}.quiz-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.question-card{border:1px solid #38517e;border-radius:22px;background:linear-gradient(145deg,#172542,#111a30);padding:clamp(18px,4vw,32px);box-shadow:var(--shadow)}.qnum{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:.1em}.question{font-size:clamp(18px,3vw,25px);font-weight:850;line-height:1.55;margin:12px 0 22px;white-space:pre-line}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{display:flex;align-items:center;gap:12px;min-height:62px;text-align:left;border:1px solid #354b72;background:#14213a;border-radius:14px;padding:12px 15px;font-weight:750;transition:.16s}.choice:hover:not(:disabled){border-color:var(--cyan);background:#1a3150;transform:translateY(-1px)}.choice .letter{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:#283b60;color:var(--cyan);font-weight:950}.choice.correct{border-color:var(--good);background:#12352f}.choice.correct .letter{background:#255b4a;color:#b6ffe1}.choice.wrong{border-color:var(--bad);background:#3b1d31}.choice:disabled{cursor:default;opacity:1}.feedback{margin-top:16px;border-radius:16px;padding:16px;border:1px solid var(--line);background:#0d172a}.feedback.good{border-color:#347b60}.feedback.bad{border-color:#804252}.feedback h3{margin:0 0 7px;font-size:16px}.feedback p{margin:7px 0;color:#d2def4;font-size:13px}.feedback .explainbox{border-top:1px solid #2a3c5d;margin-top:12px;padding-top:10px}.feedback .memory{color:var(--gold)}.feedback .selected-note{color:var(--muted);font-size:12px}.quiz-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}.hintbox{margin-top:10px;padding:12px 14px;border:1px dashed #806a3c;background:#30283a;border-radius:12px;color:#f4dfaa;font-size:13px}.hidden{display:none!important}.result-hero{padding:25px;border-radius:21px;background:linear-gradient(120deg,#152d4a,#292148);border:1px solid #455783}.result-hero .big{font-size:46px;font-weight:1000;line-height:1.1}.result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.result-grid .stat{padding:13px}.reviewrow{padding:13px;border:1px solid var(--line);border-radius:13px;margin:8px 0;background:#121e35}.reviewrow strong{display:block;margin-bottom:4px}.reviewrow p{font-size:12px;color:var(--muted);margin:4px 0}.searchbar{width:100%;background:#101b31;border:1px solid #34496f;border-radius:12px;color:var(--text);padding:12px 14px;outline:none}.searchbar:focus{border-color:var(--cyan)}.librarygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.termcard{border:1px solid var(--line);background:#111d33;border-radius:14px;padding:14px}.termcard strong{font-size:14px}.termcard p{font-size:12px;color:#bac8e4;margin:7px 0}.termcard small{color:var(--muted)}.filterrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.filterrow button{border:1px solid var(--line);background:#111b30;border-radius:999px;padding:6px 10px;color:var(--muted);font-size:11px}.filterrow button.active{border-color:var(--cyan);color:var(--cyan)}.chartbar{height:10px;border-radius:20px;background:#263552;overflow:hidden}.chartbar span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan))}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a2b49;border:1px solid #5375a9;border-radius:14px;padding:10px 15px;box-shadow:var(--shadow);z-index:20;font-size:13px}.footer{margin-top:24px;color:#7f91b2;font-size:11px;text-align:center}.modal{position:fixed;inset:0;background:#030816d9;display:grid;place-items:center;padding:18px;z-index:30}.modal .panel{max-width:560px;width:100%}.tiny{font-size:11px;color:var(--muted)}
+@media(max-width:800px){.app{padding:16px 13px 40px}.topbar{align-items:flex-start;flex-direction:column}.statsgrid{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.choices{grid-template-columns:1fr}.librarygrid{grid-template-columns:1fr}.hero{padding:24px}.result-grid{grid-template-columns:1fr 1fr}.nav{overflow-x:auto;flex-wrap:nowrap}.nav button{white-space:nowrap}.era-row{grid-template-columns:90px 1fr 35px}}
+
+/* Study-focused refinements */
+:root{--focus:#8be9ff}button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.brandmark{border-radius:15px}.hero{background:linear-gradient(118deg,#132d4b 0%,#1c2144 58%,#252044 100%)}.panel,.stat,.question-card{backdrop-filter:blur(8px)}.study-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.study-toolbar .btn{padding:9px 12px;font-size:12px}.read-btn{border-color:#3a7b91;background:#123047;color:#a9f1ff}.voice-note{font-size:11px;color:var(--muted);margin-top:6px}.flashcard{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;border:1px solid #3d5a88;border-radius:20px;background:radial-gradient(circle at 50% 0%,#243d65,#111b31 70%);cursor:pointer}.flashcard .fc-term{font-size:clamp(25px,4vw,38px);font-weight:950}.flashcard .fc-body{font-size:15px;color:#c8d6f0;max-width:680px;margin-top:15px}.flashcard .fc-hint{font-size:11px;color:var(--cyan);margin-top:20px}.toolbar-line{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.toolbar-line select,.toolbar-line input{background:#101b31;color:var(--text);border:1px solid #34496f;border-radius:10px;padding:9px}.settings-block{padding:12px 0;border-bottom:1px solid #253653}.settings-block:last-child{border:0}.pill-toggle{display:flex;gap:8px;align-items:center;justify-content:space-between}.bookmark{border:1px solid #826d3f;color:var(--gold);background:#2b2630;border-radius:10px;padding:7px 10px}.bookmark.on{background:#514020}.choice:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}.reading-active{box-shadow:0 0 0 2px #58e1f5,0 0 28px #58e1f544}
+@media(max-width:800px){.study-toolbar{display:grid;grid-template-columns:1fr 1fr}.flashcard{min-height:200px}}
+
+/* Furigana and accessible speech controls */
+ruby.furigana{ruby-position:over;text-decoration:none}
+ruby.furigana rt{font-size:.52em;line-height:1;color:#a9bddf;font-weight:650;letter-spacing:.02em;user-select:none}
+.furigana-off ruby.furigana rt{display:none}
+.speech-settings{display:grid;gap:10px;margin-top:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#0d172a}
+.speech-settings label{display:grid;gap:6px;font-size:12px;color:var(--muted);font-weight:750}
+.speech-settings select{width:100%;background:#111f38;border:1px solid #3b527b;border-radius:10px;color:var(--text);padding:10px}
+.speech-help{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.read-btn{border-color:#397b8c}
+.voice-note{min-height:1.3em}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brandmark">H</div><div class="brandname">HISTORY QUEST<small>日本史・テスト対策シミュレーター</small></div></div>
+  <div class="topstats"><span class="chip">LEVEL <strong id="topLevel">1</strong></span><span class="chip">EXP <strong id="topXP">0</strong></span><span class="chip">連続正解 <strong id="topStreak">0</strong></span></div>
+</header>
+<nav class="nav" aria-label="メインメニュー">
+  <button class="active" data-view="home">ホーム</button><button data-view="cards">暗記カード</button><button data-view="quiz">トレーニング</button><button data-view="review">復習</button><button data-view="library">用語図鑑</button><button data-view="stats">成績・実績</button><button data-view="settings">設定・収録範囲</button>
+</nav>
+
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div class="eyebrow">MISSION: NEXT JAPANESE HISTORY TEST</div>
+    <h1>歴史を攻略して、<br>テストに強くなろう。</h1>
+    <p>問題を解く → すぐに解説 → 苦手を復習。正答率に合わせて難易度と出題数を自動調整する、日本史の学習ゲームです。</p>
+    <div class="actions"><button class="btn primary" id="startTraining">▶ トレーニング開始</button><button class="btn secondary" id="startFull">全範囲チャレンジ</button><button class="btn ghost" id="startReview">苦手を復習</button></div>
+  </div>
+  <div class="statsgrid">
+    <div class="stat"><div class="label">これまでの正答率</div><div class="value" id="homeAccuracy">—</div><div class="sub" id="homeAnswered">まだ記録がありません</div></div>
+    <div class="stat"><div class="label">獲得経験値</div><div class="value" id="homeXP">0 XP</div><div class="sub" id="homeNextLevel">次のレベルまで 100 XP</div></div>
+    <div class="stat"><div class="label">覚えた問題</div><div class="value" id="homeMastered">0</div><div class="sub">正答率80%以上で習得</div></div>
+    <div class="stat"><div class="label">復習が必要</div><div class="value" id="homeWeak">0</div><div class="sub">間違い・正答率が低い問題</div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>時代別の学習状況</h2><div id="eraProgress"></div></div>
+    <div class="panel"><h2>今日のおすすめ</h2><div id="recommendations" class="mini-list"></div><p class="tiny">出題は正答率・未挑戦・苦手履歴をもとに自動で組み立てられます。</p></div>
+  </div>
+</section>
+
+<section class="view" id="view-quiz">
+  <div class="sectionhead"><div><h1 id="quizTitle">トレーニング</h1><p id="quizSubtitle">今の実力に合った問題を出題します。</p></div><button class="btn ghost small" id="quitQuiz">中断してホームへ</button></div>
+  <div id="quizEmpty" class="panel"><h2>学習を始めよう</h2><p class="muted">ホームからトレーニングを開始してください。</p><button class="btn primary" id="emptyStart">開始する</button></div>
+  <div id="quizStage" class="hidden">
+    <div class="quiz-top"><div class="quiz-progress"><div class="progress"><span id="quizProgressBar" style="width:0%"></span></div><div class="tiny" id="quizProgressText">1 / 10</div></div><div class="quiz-meta"><span class="tag cyan" id="difficultyTag">EASY</span><span class="tag" id="formatTag">4択</span><span class="tag gold" id="comboTag">COMBO ×0</span></div></div>
+    <div class="question-card">
+      <div class="qnum" id="questionEra">古代</div><div class="question" id="questionText"></div>
+      <div class="study-toolbar"><button class="btn small read-btn" id="readQuestion">🔊 問題・選択肢・解説を読む</button><button class="btn small ghost" id="stopReading">■ 読み上げ停止</button><button class="bookmark" id="bookmarkQuestion">☆ あとで復習</button></div><div class="voice-note" id="voiceStatus">読み上げはブラウザの音声機能を使います。</div><div class="choices" id="choices"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <div id="hintBox" class="hintbox hidden"></div>
+      <div class="quiz-controls"><div><button class="btn ghost small" id="hintButton">💡 ヒントを見る</button><span class="tiny" id="hintCost">1段階目 -10 XP / 2段階目 -10 XP</span></div><button class="btn primary" id="nextButton" disabled>次の問題へ →</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-cards">
+  <div class="sectionhead"><div><h1>暗記カード</h1><p>答えを思い出してからカードをめくる。声に出して覚えるのもおすすめ。</p></div><span class="tag cyan" id="cardCounter">1 / 1</span></div>
+  <div class="panel"><div class="toolbar-line"><label class="tiny" for="cardEra">時代</label><select id="cardEra"><option value="すべて">すべて</option></select><label class="tiny" for="cardMode">出題対象</label><select id="cardMode"><option value="all">すべて</option><option value="weak">苦手・未習得</option><option value="bookmarks">あとで復習</option></select><button class="btn small ghost" id="shuffleCards">順番をシャッフル</button></div>
+  <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="カードをめくる"><div class="tag cyan" id="cardEraTag">古代</div><div class="fc-term" id="cardTerm">大化の改新</div><div class="fc-body hidden" id="cardBody"></div><div class="fc-hint" id="cardHint">タップまたはEnterで答えを見る</div></div>
+  <div class="study-toolbar" style="margin-top:14px"><button class="btn ghost" id="cardPrev">← 前へ</button><button class="btn primary" id="flipCard">答えを見る</button><button class="btn ghost" id="cardNext">次へ →</button><button class="btn read-btn" id="readCard">🔊 読み上げ</button><button class="bookmark" id="cardBookmark">☆ あとで復習</button></div><p class="tiny" id="cardProgressNote">覚えたかどうかを自分で確認しよう。</p></div>
+</section>
+
+<section class="view" id="view-review">
+  <div class="sectionhead"><div><h1>復習センター</h1><p>間違えた問題や、まだ定着していない問題をやり直そう。</p></div><button class="btn primary" id="reviewStartBtn">復習テスト開始</button></div>
+  <div class="statsgrid"><div class="stat"><div class="label">復習対象</div><div class="value" id="reviewCount">0</div></div><div class="stat"><div class="label">苦手な時代</div><div class="value" id="reviewEra">—</div></div><div class="stat"><div class="label">復習で正解した数</div><div class="value" id="reviewWins">0</div></div><div class="stat"><div class="label">復習モード</div><div class="value" style="font-size:18px">弱点集中</div></div></div>
+  <div class="panel"><h2>復習リスト</h2><div id="reviewList" class="mini-list"></div></div>
+</section>
+
+<section class="view" id="view-library">
+  <div class="sectionhead"><div><h1>用語図鑑</h1><p>問題に出てくる重要語句を確認。検索して知識を整理できます。</p></div><span class="tag cyan" id="libraryCount">0語</span></div>
+  <input id="librarySearch" class="searchbar" placeholder="用語・説明・時代で検索…" autocomplete="off">
+  <div class="filterrow" id="eraFilters"></div>
+  <div class="librarygrid" id="libraryGrid"></div>
+</section>
+
+<section class="view" id="view-stats">
+  <div class="sectionhead"><div><h1>成績・実績</h1><p>学習の積み重ねを確認しよう。</p></div><button class="btn ghost small" id="resetAsk">学習データをリセット</button></div>
+  <div class="statsgrid"><div class="stat"><div class="label">総回答数</div><div class="value" id="statAnswered">0</div></div><div class="stat"><div class="label">総正解数</div><div class="value" id="statCorrect">0</div></div><div class="stat"><div class="label">最高正答率</div><div class="value" id="statBest">—</div></div><div class="stat"><div class="label">最高コンボ</div><div class="value" id="statCombo">0</div></div></div>
+  <div class="grid2"><div class="panel"><h2>時代別の正答率</h2><div id="statsEra"></div></div><div class="panel"><h2>実績</h2><div id="achievements" class="mini-list"></div></div></div>
+  <div class="panel" style="margin-top:14px"><h2>最近のテスト結果</h2><div id="historyList" class="mini-list"></div></div>
+</section>
+
+<section class="view" id="view-settings">
+  <div class="sectionhead"><div><h1>設定・収録範囲</h1><p>学習ゲームの動作と、今回参照した画像について。</p></div></div>
+  <div class="grid2">
+    <div class="panel"><h2>ゲーム設定</h2>
+      <div class="mini-item"><span>効果音</span><button class="btn small secondary" id="soundToggle">ON</button></div>
+      <div class="mini-item"><span>アニメーション</span><button class="btn small secondary" id="motionToggle">ON</button></div>
+      <div class="speech-settings">
+        <label for="speechRate">読み上げ速度
+          <select id="speechRate"><option value="0.8">ゆっくり</option><option value="1" selected>ふつう</option><option value="1.15">少し速い</option></select>
+        </label>
+        <label for="speechVoice">日本語の声
+          <select id="speechVoice"><option value="">端末の標準音声を使う</option></select>
+        </label>
+        <div class="actions"><button class="btn small secondary" id="testVoice">音声を試す</button><button class="btn small secondary" id="furiganaToggle">読み仮名：表示</button></div>
+        <p class="speech-help">読み上げは、画面に表示されている問題文・選択肢・解説を読み取ります。漢字に付けた読み仮名も使って発音します。利用できる日本語音声はWindowsとブラウザによって異なります。</p>
+      </div>
+      <div class="settings-block"><div class="pill-toggle"><strong>学習データのバックアップ</strong><div class="actions"><button class="btn small secondary" id="exportSave">書き出す</button><button class="btn small secondary" id="importSave">読み込む</button><input type="file" id="importFile" accept="application/json" class="hidden"></div></div><p class="tiny">ブラウザのデータを消す前にバックアップを保存できます。</p></div>
+      <div class="mini-item"><span>学習データの保存</span><span class="tag good">自動保存 ON</span></div>
+      <p class="tiny">学習記録はこのブラウザのローカルストレージに保存されます。同じPC・同じブラウザで開くと続きから遊べます。</p>
+    </div>
+    <div class="panel"><h2>自動出題のしくみ</h2><p class="muted" style="font-size:13px">初回は標準の問題数から開始し、直近の正答率に応じて8〜12問に調整。難易度も正答率と連続正解で上下します。未挑戦の問題、苦手問題、復習予定の問題を優先し、時代が偏りすぎないように混ぜます。</p><p class="muted" style="font-size:13px">間違えた問題はセッション後半に再出題され、終了後は間違いだけの復習もできます。ヒントは2段階で、使うたびに獲得XPが少し減ります。</p></div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h2>参照した画像</h2><p class="muted" style="font-size:13px">アップロードされたZIP内の36枚を確認し、印刷された設問・解答欄・採点時の訂正をもとに問題データを作成しました。画像は希望どおり通常の出題画面には表示しません。</p><div id="sourceList" class="mini-list"></div><p class="tiny">注意：ZIP内では第4回レポートの1ページ目と第6回レポートの2〜4ページ目を確認できませんでした。その範囲は推測で補わず、確認できたページの内容を使っています。手書きが読み取りにくい箇所は、印刷された設問文と照合できた内容のみ採用しています。</p></div>
+</section>
+
+<section class="view" id="view-results">
+  <div class="sectionhead"><div><h1>今回の結果</h1><p>できたところと、これから覚えるところを確認しよう。</p></div><button class="btn ghost small" id="resultsHome">ホームへ</button></div>
+  <div class="result-hero"><div class="eyebrow">MISSION COMPLETE</div><div class="big" id="resultPercent">0%</div><div id="resultCaption">チャレンジおつかれさま！</div><div class="progress" style="margin-top:15px"><span id="resultBar" style="width:0%"></span></div></div>
+  <div class="result-grid"><div class="stat"><div class="label">正解</div><div class="value" id="resultCorrect">0 / 0</div></div><div class="stat"><div class="label">獲得XP</div><div class="value" id="resultXP">+0</div></div><div class="stat"><div class="label">回答時間</div><div class="value" id="resultTime">0:00</div></div><div class="stat"><div class="label">最高コンボ</div><div class="value" id="resultCombo">0</div></div></div>
+  <div class="grid2"><div class="panel"><h2>今回の振り返り</h2><div id="resultAdvice" class="muted" style="font-size:13px"></div><div class="actions" style="margin-top:15px"><button class="btn primary" id="resultRetryWrong">間違えた問題をもう一度</button><button class="btn secondary" id="resultContinue">新しい問題に挑戦</button></div></div><div class="panel"><h2>間違えた問題</h2><div id="resultWrongList"></div></div></div>
+</section>
+<div class="footer">HISTORY QUEST · 学習データはこのブラウザ内に保存されます。外部サービスへの送信はありません。</div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<div id="confirmModal" class="modal hidden"><div class="panel"><h2 id="modalTitle">確認</h2><p id="modalText" class="muted"></p><div class="actions" style="justify-content:flex-end"><button class="btn ghost" id="modalCancel">キャンセル</button><button class="btn primary" id="modalOK">実行する</button></div></div></div>
+<script>
+const RAW = [
+// 古代・平安
+['古代','大化の改新','645年、中大兄皇子や中臣鎌足らが進めた政治改革。公地公民を基本とする中央集権国家づくりを目指した。','中大兄皇子（のちの天智天皇）と中臣鎌足らが主導した改革。公地公民制や中央集権化への転換点として覚える。','645年／中大兄皇子・中臣鎌足',1,'第2回レポート p34〜64'],
+['古代','壬申の乱','672年、天智天皇の死後に大海人皇子と大友皇子が皇位をめぐって争った戦い。','勝利した大海人皇子が即位して天武天皇となり、律令国家形成が進められた。','672年／大海人皇子が勝利',2,'第2回レポート p34〜64'],
+['古代','大宝律令','701年に制定された、律令国家の基本となる法律。','刑罰を定める律と、政治・行政制度を定める令からなる。','701年に完成',1,'第2回レポート p34〜64'],
+['古代','班田収授法','戸籍に基づいて人々に口分田を与え、死後に返させる制度。','律令国家の土地・人民支配の基本制度。口分田の班給と収公を行った。','口分田を配り、死後に返す',1,'第2回レポート p34〜64'],
+['古代','平城京','710年、元明天皇のときに藤原京から遷された奈良の都。','唐の長安にならった都城で、奈良時代の政治・文化の中心となった。','710年／奈良',1,'第2回レポート p34〜64'],
+['古代','墾田永年私財法','743年、新しく開墾した土地の永久私有を認めた法令。','開墾を促す一方、貴族や寺社などによる土地集積が進み、荘園の発達につながった。','743年／開墾地の永久私有',1,'第2回レポート p34〜64'],
+['古代','初期荘園','奈良時代に、貴族や寺社などが開墾地を中心につくった私有地。','墾田永年私財法などを背景に発達。のちの荘園へつながる。','奈良時代の開墾地を中心とする荘園',2,'第2回レポート p34〜64'],
+['古代','遣唐使','日本が唐の制度や文化を学ぶために派遣した使節。','唐の政治制度・仏教・学問・技術などを日本に伝える役割を果たした。','唐へ派遣された使節',1,'第2回レポート p34〜64'],
+['古代','校倉造','柱を井桁状に組み、壁をつくる倉庫の建築様式。','正倉院宝庫に代表される。奈良時代の建築技術として覚える。','正倉院の倉庫建築',2,'第2回レポート p34〜64'],
+['古代','行基','民衆への布教や社会事業に力を注ぎ、大仏造立にも協力した僧。','各地で橋や道、池などの整備にも取り組み、民衆から広く支持された。','奈良時代／大仏造立への協力',1,'第2回レポート p34〜64'],
+['古代','日本書紀','720年に完成した、神代から持統天皇までを記した歴史書。','天皇中心の国家の歴史を漢文でまとめた正史。','720年／歴史書',1,'第2回レポート p34〜64'],
+['古代','万葉集','奈良時代に編まれた、天皇から庶民まで幅広い人々の歌を収める歌集。','日本最古の和歌集とされ、約4500首を収録する。','幅広い身分の人々の歌／約4500首',1,'第2回レポート p34〜64'],
+['平安','健児の制','地方の軍団を縮小・廃止する一方、郡司の子弟などから弓馬に優れた者を選び、国府を守らせた制度。','律令制の軍事制度が変化する中で設けられた。一般の農民への負担を軽くする面もあった。','郡司の子弟などから選ぶ地方警備',3,'第2回レポート p50〜53'],
+['平安','蔵人頭','天皇の側近として、機密文書や天皇への取次などを担当した役職。','平安時代初期、天皇の側近政治を支える役職として設けられた。','天皇の側近・機密文書',2,'第2回レポート p50〜53'],
+['平安','最澄','唐から帰国後、比叡山に延暦寺を建て、天台宗を広めた僧。','空海とともに平安仏教を代表する人物。最澄は天台宗、空海は真言宗。','比叡山・延暦寺・天台宗',1,'第2回レポート p50〜53'],
+['平安','空海','高野山に金剛峯寺を開き、真言宗を広めた僧。','最澄と並ぶ平安仏教の代表者。密教を日本に広めた。','高野山・金剛峯寺・真言宗',1,'第2回レポート p50〜53'],
+['平安','院政','上皇が天皇に代わって政治の実権を握る政治形態。','白河上皇が始めたことで知られる。摂関政治から政治の主導権が移る流れを押さえる。','上皇が実権を握る',1,'第3回レポート p65〜69'],
+['平安','不輸の権','荘園からの租税を国司に納めなくてもよいとする権利。','荘園領主が国司の徴税を免れる権利で、荘園の拡大を支えた。','税を免れる権利',2,'第3回レポート p65〜69'],
+['平安','不入の権','国司などの役人が荘園内に立ち入って検田・徴税することを拒める権利。','不輸の権とともに荘園領主の支配を強めた。','役人の立ち入りを拒む権利',2,'第3回レポート p65〜69'],
+['平安','荘園公領制','荘園と国衙領（公領）が並び立つようになった中世の土地支配の仕組み。','荘園領主の支配地と国司が支配する公領が併存した体制。','荘園と公領が並立',3,'第3回レポート p65〜69'],
+// 中世
+['中世','棟梁','武士団を率いる中心人物・リーダーを指す語。','源氏などの武士団で、主従関係をまとめる中心となった。','武士団のリーダー',2,'第3回レポート p70〜73'],
+['中世','中尊寺金色堂','奥州藤原氏が平泉に建立した、金箔などで飾られた阿弥陀堂。','奥州藤原氏の繁栄を示す建築で、平安時代後期の文化を伝える。','平泉・奥州藤原氏',1,'第3回レポート p70〜73'],
+['中世','鳥獣戯画','動物を擬人化して描いた絵巻物。','京都の高山寺に伝わる絵巻で、ユーモラスな表現が特徴。','動物を擬人化した絵巻',1,'第3回レポート p70〜73'],
+['中世','源頼朝','鎌倉に武家政権を開き、征夷大将軍となった人物。','1185年ごろに全国の守護・地頭の設置を進め、武家政権の基礎を築いた。','鎌倉幕府を開いた人物',1,'第3回レポート p80〜84'],
+['中世','御家人','鎌倉幕府の将軍と主従関係を結んだ武士。','将軍から御恩を受け、軍役などの奉公を行う関係だった。','将軍と主従関係を結んだ武士',1,'第3回レポート p80〜84'],
+['中世','侍所','鎌倉幕府で御家人の統率や軍事・警察を担当した機関。','幕府の主要機関の一つ。政所・問注所と区別して覚える。','御家人の統率・軍事警察',2,'第3回レポート p80〜84'],
+['中世','守護','鎌倉幕府が国ごとに置き、軍事・警察などを担当させた役職。','地頭は荘園や公領の現地支配に関わり、守護は国単位の軍事・警察を担った。','国ごとに置かれた役職',2,'第3回レポート p80〜84'],
+['中世','流鏑馬','馬を走らせながら矢で的を射る武芸。','武士の鍛錬や儀礼として行われた。','馬上から的を射る武芸',1,'第3回レポート p80〜84'],
+['中世','執権','鎌倉幕府で将軍を補佐し、実権を握った役職。','北条氏が代々就任し、幕府政治の中心となった。','北条氏が代々就任',1,'第3回レポート p86〜89'],
+['中世','後鳥羽上皇','承久の乱で鎌倉幕府を倒そうとした上皇。','1221年の承久の乱で敗れ、隠岐に配流された。','1221年／承久の乱',1,'第3回レポート p86〜89'],
+['中世','六波羅探題','承久の乱後、朝廷や西国の監視などのため京都に置かれた鎌倉幕府の機関。','幕府が朝廷を監視し、西国支配を強めるための拠点となった。','承久の乱後、京都に設置',2,'第3回レポート p86〜89'],
+['中世','北条泰時','御成敗式目を制定した鎌倉幕府の執権。','1232年に御成敗式目を制定し、武家社会の基本的な法を整えた。','1232年／御成敗式目',1,'第3回レポート p86〜89'],
+['中世','御成敗式目','北条泰時が1232年に制定した、武家社会のための法。','武士の慣習や道理をもとに、裁判や領地支配の基準を定めた。','1232年／武家の法律',1,'第3回レポート p86〜89'],
+['中世','元寇','13世紀後半、元が日本に攻めてきた2度の襲来。','文永の役と弘安の役。幕府は防衛に成功したが、御家人への十分な恩賞を与えにくくなった。','文永の役・弘安の役',1,'第3回レポート p90〜93'],
+['中世','二毛作','同じ土地で一年に二種類の作物を栽培する農業方法。','農業生産力を高め、米と麦などを組み合わせる例が広がった。','一年に二種類の作物',1,'第3回レポート p90〜93'],
+['中世','徳政令','借金の帳消しなどを命じる法令。','元寇後の御家人の困窮や社会不安を背景に、幕府が発令した。','借金の帳消し',1,'第3回レポート p90〜93'],
+['中世','鎌倉新仏教','鎌倉時代に広まった、念仏・禅・題目などを中心とする新しい仏教の動き。','法然・親鸞・一遍・栄西・道元・日蓮などが代表的な人物。','鎌倉時代の新しい仏教',1,'第3回レポート p94〜96'],
+['中世','法然','専修念仏を説き、浄土宗を開いた僧。','阿弥陀仏を信じ、念仏を唱えることを重視した。','浄土宗・念仏',1,'第3回レポート p94〜96'],
+['中世','徒然草','兼好法師が書いた随筆。','鎌倉時代末期の代表的な随筆で、無常観などが表れている。','兼好法師の随筆',1,'第3回レポート p94〜96'],
+['中世','軍記物語','戦乱や武士の活躍を題材とする物語。','『平家物語』などが代表例。武士の時代の文化を伝える。','戦乱・武士を題材にする物語',1,'第3回レポート p94〜96'],
+['中世','入会地','村人たちが共同で利用した山野・河川・海などの土地。','採草や薪、用水などに利用され、村の生活を支えた。','村人が共同利用する土地',2,'第4回レポート p106〜109'],
+['中世','六斎市','月に6回開かれる定期市。','商品流通の活発化とともに各地で開かれるようになった。','月に6回の市',1,'第4回レポート p106〜109'],
+['中世','馬借','馬で物資を運ぶ運送業者。','中世の交通・商業の発達と関わる。','運送業者',1,'第4回レポート p106〜109'],
+['中世','惣','村人たちが自治的に運営した村の組織。','寄合などを通じて村の決まりをつくり、村の運営や防衛を行った。','自治的な村の組織',2,'第4回レポート p106〜109'],
+['中世','正長の土一揆','1428年、近江などで徳政を求めて起こり、京都周辺にも広がった一揆。','正長の土一揆は、農民や馬借などが徳政を要求した代表的な一揆。','1428年／徳政を要求',1,'第4回レポート p106〜109'],
+['中世','足利義政','応仁の乱のころの室町幕府第8代将軍。','政治の混乱の一方、東山文化が栄えた時代の将軍。','室町幕府第8代将軍',1,'第4回レポート p110〜113'],
+['中世','応仁の乱','1467年に始まり、京都を中心に約11年間続いた大乱。','将軍家や有力守護大名の対立を背景に、戦国時代へ向かうきっかけとなった。','1467年開始／約11年',1,'第4回レポート p110〜113'],
+['中世','下剋上','下の立場の者が上の立場の者を実力で倒し、地位を奪う風潮。','室町時代後期から戦国時代に広がり、守護大名に代わって戦国大名が台頭した。','下の者が上の者を倒す',1,'第4回レポート p110〜113'],
+['中世','戦国大名','領国を実力で支配し、家臣や領民を統制した大名。','分国法を制定するなど、領国支配を強めた。','領国を支配する大名',1,'第4回レポート p110〜113'],
+['中世','上杉謙信','越後を拠点とした戦国大名。','武田信玄との川中島の戦いなどで知られる。','越後の戦国大名',2,'第4回レポート p110〜113'],
+['中世','分国法','戦国大名が領国を統治するために定めた独自の法。','家臣や領民を統制し、領国支配を安定させる目的があった。','戦国大名の領国法',1,'第4回レポート p110〜113'],
+['中世','楽市・楽座','座の特権を廃止するなどして、商工業者の自由な営業を認める政策。','織田信長や豊臣秀吉らが実施し、城下町や商業の発展を促した。','座の特権を廃止し自由な商売を促進',1,'第4回レポート p110〜113／第5回レポート'],
+['中世','城下町','城を中心に武士や商工業者が集まって形成された町。','戦国大名の領国支配や商工業の発展と結びついた。','城を中心に発達した町',1,'第4回レポート p110〜113'],
+['中世','一向一揆','浄土真宗（一向宗）の門徒らが中心となって起こした一揆。','寺内町や地域の自治と結びつき、戦国大名に抵抗することもあった。','浄土真宗の門徒が中心',2,'第4回レポート p110〜113'],
+// 近世
+['近世','倭寇','中国・朝鮮沿岸などで活動した海賊的な貿易集団。','16世紀には中国沿岸で活動し、日本との貿易や東アジア情勢に関係した。','東アジア沿岸で活動',1,'第5回レポート p123〜144'],
+['近世','種子島','1543年、ポルトガル人が鉄砲を伝えた場所。','鉄砲伝来によって、日本の戦い方や武器生産に変化が生じた。','1543年／鉄砲伝来',1,'第5回レポート p123〜144'],
+['近世','フランシスコ・ザビエル','1549年に来日し、キリスト教を日本に伝えた宣教師。','イエズス会の宣教師で、鹿児島に上陸した。','1549年／キリスト教伝来',1,'第5回レポート p123〜144'],
+['近世','織田信長','室町幕府を倒し、全国統一を進めた戦国大名。','楽市・楽座などの政策を行い、安土城を拠点に勢力を広げた。','楽市・楽座／安土城',1,'第5回レポート p123〜144'],
+['近世','大阪城','豊臣秀吉が築いた、天下統一の拠点となった城。','大坂を拠点として全国支配を進めた。','豊臣秀吉が築いた城',1,'第5回レポート p123〜144'],
+['近世','太閤検地','豊臣秀吉が全国で進めた土地調査。','田畑の面積や収穫高を基準化し、石高で年貢を把握した。','秀吉の全国的な土地調査',1,'第5回レポート p123〜144'],
+['近世','兵農分離','武士と農民の身分・役割を分け、武士を城下町に集める政策。','豊臣政権の刀狩や検地などと結びつき、近世社会の身分秩序を形づくった。','武士と農民を分ける',1,'第5回レポート p123〜144'],
+['近世','バテレン追放令','豊臣秀吉がキリスト教宣教師の国外退去などを命じた政策。','キリスト教への警戒を強めた政策で、宣教師の活動を制限した。','秀吉による宣教師追放',2,'第5回レポート p123〜144'],
+['近世','桃山文化','織田信長・豊臣秀吉の時代を中心に栄えた、豪華で力強い文化。','城郭建築や障壁画などに特色があり、狩野永徳らが活躍した。','信長・秀吉の時代の豪華な文化',1,'第5回レポート p123〜144'],
+['近世','狩野永徳','桃山文化を代表する障壁画の絵師。','金碧障壁画など、豪壮な画風で知られる。','桃山文化の絵師',1,'第5回レポート p123〜144'],
+['近世','出雲の阿国','かぶき踊りを始めたとされる人物。','のちの歌舞伎につながる芸能の発展に関わった。','かぶき踊り',1,'第5回レポート p123〜144'],
+['近世','町人','江戸時代の都市で商業や手工業に従事した人々。','武士・百姓などとともに身分社会を構成した。','都市の商人・職人',1,'第6回レポート p145〜147'],
+['近世','非人','江戸時代の身分制度の中で、差別的に扱われた人々の呼称の一つ。','身分や職業をめぐる差別の歴史を理解する用語。','江戸時代の身分制度に関する用語',3,'第6回レポート p145〜147'],
+['近世','水呑百姓','土地を十分に持たず、水を飲むだけという意味から呼ばれた小作農など。','百姓の中にも土地所有や経済力による差があったことを示す。','土地を持たない・少ない百姓',2,'第6回レポート p145〜147'],
+['近世','五人組','江戸幕府が年貢納入や犯罪防止などの連帯責任を負わせるために編成した制度。','村や町の人々を組にまとめ、相互監視や責任を担わせた。','連帯責任を負う組',1,'第6回レポート p145〜147'],
+['近世','分地制限令','百姓が田畑を細分化しすぎることを制限した法令。','農村の経営や年貢負担を安定させるため、相続による土地の細分化を抑えようとした。','田畑の細分化を制限',3,'第6回レポート p145〜147'],
+['近世','朱印船貿易','江戸幕府が朱印状を与えた船によって行われた海外貿易。','東南アジアなどへ渡航し、日本町の形成にもつながった。','朱印状を持つ船の海外貿易',1,'第6回レポート p145〜147'],
+['近世','糸割符制度','生糸の輸入価格を統制するため、特定の商人に一括購入させた制度。','幕府が貿易を統制し、価格や流通を管理しようとした。','生糸の一括購入・価格統制',2,'第6回レポート p145〜147'],
+['近世','己酉約条','1609年、対馬の宗氏と朝鮮との間で結ばれた条約。','これにより朝鮮との国交が回復し、貿易が再開された。','1609年／朝鮮との関係回復',3,'第6回レポート p145〜147'],
+['近世','島原の乱','1637〜38年、島原・天草地方で起こった大規模な一揆。','キリスト教弾圧や重い年貢などへの不満が背景にあり、幕府は鎮圧後に対外政策を強めた。','1637〜38年／島原・天草',1,'第6回レポート p145〜147'],
+['近世','オランダ風説書','オランダ商館長が幕府に提出した海外情勢の報告書。','長崎のオランダ商館を通じ、幕府が海外情報を得る手段となった。','オランダ商館長の海外情報報告',2,'第6回レポート p145〜147'],
+['近世','徳川吉宗','享保の改革を行った江戸幕府第8代将軍。','財政再建や新田開発、目安箱の設置などを進めた。','第8代将軍／享保の改革',1,'第7回レポート p166〜186'],
+['近世','問屋制家内工業','問屋が原料や資金を農民・職人に前貸しし、製品を作らせる生産形態。','農村に手工業生産が広がり、家内での生産が進んだ。','問屋が材料を渡して家で生産',2,'第7回レポート p166〜186'],
+['近世','荻生徂徠','中国古典の原典研究を重視した江戸時代の儒学者。','古文辞学を唱え、政治や経済についても論じた。','古文辞学を唱えた儒学者',2,'第7回レポート p166〜186'],
+['近世','太宰春台','経世論を展開し、商業活動や専売制など経済政策を論じた儒学者。','荻生徂徠の学問の影響を受け、経済・政治のあり方を論じた。','経世論・経済政策',3,'第7回レポート p166〜186'],
+['近世','寺子屋','江戸時代に庶民の子どもが読み・書き・そろばんなどを学んだ教育施設。','18世紀半ば以降、全国各地に広がり、識字率の向上を支えた。','庶民の初等教育機関',1,'第7回レポート p170〜174'],
+['近世','与謝蕪村','俳句と絵画の両面で活躍した江戸時代の俳人・画家。','俳諧や文人画で知られる。','俳句・文人画',1,'第7回レポート p170〜174'],
+['近世','伊藤若冲','動植物を題材にした色彩豊かな作品で知られる江戸時代の画家。','写実的で細密な表現を得意とし、江戸時代中期に活躍した。','動植物を描いた色彩豊かな絵',1,'第7回レポート p170〜174'],
+['近世','喜多川歌麿','美人画で知られる江戸時代の浮世絵師。','女性の姿や表情を描いた美人画で人気を集めた。','浮世絵の美人画',1,'第7回レポート p170〜174'],
+['近世','国学','日本の古典を研究し、日本固有の思想や文化を明らかにしようとした学問。','賀茂真淵や本居宣長らが代表的な学者。','日本の古典を研究する学問',2,'第7回レポート p170〜174'],
+['近世','田沼意次','商業を重視した政策を進めた江戸幕府の老中。','株仲間を利用した税収確保などを進めたが、政治批判も受けた。','商業重視の政治',1,'第7回レポート p170〜174'],
+['近世','天明の飢饉','1780年代に発生し、東北地方などに大きな被害を与えた大飢饉。','冷害などを背景に社会不安が広がり、田沼政治への批判も強まった。','1780年代／大飢饉',1,'第7回レポート p170〜174'],
+['近世','豪農','農業経営だけでなく、商業や手工業など多角的な経営を行った有力農民。','18世紀半ば以降、農村の経済変化の中で各地に現れた。','農村の有力な経営者',2,'第7回レポート p170〜174'],
+// 近代
+['近代','アヘン戦争','1840年に清とイギリスの間で起こり、清が敗れた戦争。','欧米列強の東アジア進出を示し、日本にも対外危機意識を強めさせた。','清とイギリス／1840年',1,'第8回レポート p187〜217'],
+['近代','日米和親条約','1854年、ペリー来航後に日本とアメリカの間で結ばれた条約。','下田・箱館を開き、薪水・食料の供給などを認めて開国のきっかけとなった。','1854年／下田・箱館',1,'第8回レポート p187〜217'],
+['近代','井伊直弼','大老として日米修好通商条約に調印し、安政の大獄を行った人物。','幕府の外交・国内政策を主導したが、桜田門外の変で暗殺された。','大老／安政の大獄',1,'第8回レポート p187〜217'],
+['近代','日米修好通商条約','1858年に結ばれた通商条約で、日本に不利な内容を含んだ。','領事裁判権を認め、関税自主権がないなど不平等条約だった。','1858年／不平等条約',1,'第8回レポート p187〜217'],
+['近代','改税約書','1866年に結ばれ、輸入税率を引き下げるなど関税面で日本に不利な内容を定めた取り決め。','不平等条約の改正が困難だったことを示す用語。','1866年／関税の変更',3,'第8回レポート p187〜217'],
+['近代','尊王攘夷派','天皇を尊び、外国勢力を排除しようとした思想・政治運動の立場。','幕末の政治運動で広まり、開国をめぐる対立に関係した。','天皇を尊び、外国を退ける',1,'第8回レポート p192〜197'],
+['近代','生麦事件','1862年、薩摩藩士が横浜近郊でイギリス人を殺傷した事件。','薩英戦争のきっかけの一つとなった。','1862年／薩摩藩士とイギリス人',2,'第8回レポート p192〜197'],
+['近代','坂本龍馬','薩長同盟の仲介や大政奉還に向けた動きに関わった幕末の志士。','土佐藩出身で、海援隊を組織したことでも知られる。','薩長同盟の仲介',1,'第8回レポート p192〜197'],
+['近代','ええじゃないか','幕末に各地で起こった、伊勢神宮の御札が降るという噂などに伴う民衆の乱舞。','社会不安が広がる中で発生した民衆運動。','幕末の民衆の乱舞',2,'第8回レポート p192〜197'],
+['近代','戊辰戦争','1868年から新政府軍と旧幕府側の間で行われた内戦。','新政府が勝利し、明治新政府による統一が進んだ。','1868年／新政府軍と旧幕府軍',1,'第8回レポート p192〜197'],
+['近代','廃藩置県','1871年、藩を廃止して府県を置いた明治政府の改革。','中央集権体制を強化し、地方支配を政府のもとに統一した。','1871年／藩を府県へ',1,'第8回レポート p192〜197'],
+['近代','富国強兵','経済を発展させ、軍事力を高めて近代国家をつくろうとする明治政府の方針。','殖産興業とともに明治政府の近代化政策の柱となった。','国を豊かにし軍を強くする',1,'第8回レポート p204〜209'],
+['近代','殖産興業','産業を育て、工業や交通などを発展させる明治政府の政策。','官営模範工場の設立や技術導入などを進めた。','産業を育成・発展させる政策',1,'第8回レポート p204〜209'],
+['近代','富岡製糸場','明治政府が設立した官営の模範製糸工場。','近代的な製糸技術を導入し、殖産興業政策を象徴する施設となった。','官営の模範製糸工場',1,'第8回レポート p204〜209'],
+['近代','屯田兵','北海道の開拓と警備を担った兵士・移住者。','北海道に移住して農業や軍事上の役割を担った。','北海道の開拓・警備',2,'第8回レポート p204〜209'],
+['近代','学制','1872年に公布された近代的な学校制度。','全国に学校を設け、国民教育を整備することを目指した。','1872年／学校制度',1,'第8回レポート p204〜209'],
+['近代','福沢諭吉','『学問のすゝめ』などを著し、啓蒙思想を広めた思想家。','学問や教育の重要性を説き、近代日本の思想に影響を与えた。','『学問のすゝめ』',1,'第8回レポート p204〜209'],
+['近代','岩倉使節団','1871年に欧米へ派遣された使節団。','条約改正の予備交渉や欧米の制度・文化の調査を目的とした。','1871年／欧米視察',1,'第8回レポート p210〜217'],
+['近代','江華島事件','1875年、日本の軍艦と朝鮮側の間で起きた武力衝突。','日本が朝鮮に開国を迫るきっかけとなり、翌年の条約につながった。','1875年／朝鮮との衝突',2,'第8回レポート p210〜217'],
+['近代','琉球処分','明治政府が琉球藩を廃し、沖縄県を設置した一連の政策。','1879年に沖縄県が設置され、琉球王国は終わった。','1879年／沖縄県設置',1,'第8回レポート p210〜217'],
+['近代','民撰議院設立の建白書','1874年、板垣退助らが提出し、国会開設を求めた文書。','自由民権運動が広がるきっかけの一つとなった。','1874年／国会開設を求める',1,'第8回レポート p210〜217'],
+['近代','西南戦争','1877年、西郷隆盛を中心とする士族が起こした反乱。','政府軍が勝利し、士族反乱は終息へ向かった。','1877年／西郷隆盛',1,'第8回レポート p210〜217'],
+['近代','国会開設の勅諭','1881年、明治天皇の名で国会を開設する方針を示したもの。','政府は1890年に国会を開くことを約束した。','1881年／1890年の国会開設を約束',2,'第8回レポート p210〜217'],
+['近代','日本銀行','1882年に設立された中央銀行。','紙幣制度や金融制度の整備を担い、近代日本の金融の中心となった。','1882年／中央銀行',1,'第8回レポート p210〜217'],
+['近代','秩父事件','1884年、埼玉県の秩父地方で困窮した農民らが起こした武装蜂起。','自由民権運動の高まりや農村の経済苦境と関係した。','1884年／埼玉県秩父地方',2,'第8回レポート p210〜217'],
+['近代','徴兵令','1873年に公布され、満20歳に達した男子に兵役義務を課した制度。','近代的な国民皆兵を目指す制度で、徴兵反対の一揆も起こった。','1873年／兵役義務',1,'第8回レポート p204〜209'],
+['近代','伊藤博文','初代内閣総理大臣で、大日本帝国憲法の制定に中心的な役割を果たした人物。','憲法調査のため欧州へ渡り、近代日本の立憲体制づくりを進めた。','初代内閣総理大臣',1,'第9回レポート p218〜220'],
+['近代','大日本帝国憲法','1889年に発布された、明治憲法とも呼ばれる憲法。','天皇主権を基本とし、帝国議会や臣民の権利などを定めた。','1889年発布',1,'第9回レポート p218〜220'],
+['近代','皇室典範','皇位継承や皇室に関する事項を定めた法規。','大日本帝国憲法と同時期に整備され、皇室制度を定めた。','皇位継承・皇室の規定',2,'第9回レポート p218〜220'],
+['近代','民法典論争','明治時代、民法の施行をめぐって起きた論争。','日本の伝統や家族制度をどう扱うかなどが争点となり、民法施行が延期された。','民法の施行をめぐる論争',2,'第9回レポート p218〜220'],
+['近代','欧化政策','欧米の制度や文化を取り入れ、日本の近代化を進めようとした政策。','井上馨の外交政策と結びつき、鹿鳴館での社交などが象徴となった。','欧米の文化・制度を取り入れる',1,'第9回レポート p222〜225'],
+['近代','陸奥宗光','外務大臣として領事裁判権の撤廃を実現した人物。','1894年に日英通商航海条約を結び、条約改正を進めた。','領事裁判権の撤廃',1,'第9回レポート p222〜225'],
+['近代','下関条約','日清戦争後の1895年に日本と清の間で結ばれた講和条約。','台湾・澎湖諸島などの割譲や賠償金などが定められた。','1895年／日清戦争の講和',1,'第9回レポート p222〜225'],
+['近代','隈板内閣','大隈重信と板垣退助を中心とする、1898年の日本初の政党内閣。','憲政党を基盤としたが、短期間で総辞職した。','大隈重信＋板垣退助',3,'第9回レポート p222〜225'],
+['近代','産業革命','機械制工業が広がり、生産や社会の仕組みが大きく変化すること。','日本では日清戦争後に重工業も発展し、資本主義の形成が進んだ。','機械制工業・資本主義の発展',1,'第9回レポート p226〜228'],
+['近代','八幡製鉄所','1901年に操業を開始した官営製鉄所。','日本の重工業発展を象徴する施設となった。','1901年／官営製鉄所',1,'第9回レポート p226〜228'],
+['近代','寄生地主','土地を所有し、小作人に貸して小作料を得る地主。','農村で土地所有の集中が進み、小作農との格差が広がった。','土地を貸して小作料を得る地主',2,'第9回レポート p226〜228'],
+['近代','学校令','明治時代に制定された、学校制度を定める一連の法令。','小学校から帝国大学までの教育制度が整えられた。','1886年以降の学校制度の法令',1,'第9回レポート p230〜233'],
+['近代','ナショナリズム','国家や民族への帰属意識・一体感を重視する考え方。','日清戦争後、国民意識や国家意識の高まりと結びついた。','国家・民族への意識',2,'第9回レポート p230〜233'],
+['近代','言文一致運動','話し言葉に近い文体で文章を書くことを目指した運動。','近代文学の文体の変化に関係し、自然主義文学などにもつながった。','話し言葉と書き言葉を近づける',1,'第9回レポート p230〜233'],
+['近代','石川啄木','『一握の砂』などで知られる明治・大正期の歌人・詩人。','社会の矛盾や生活の苦しさを表現した作品を残した。','『一握の砂』',2,'第9回レポート p230〜233'],
+['近代','高村光雲','近代日本の彫刻界を代表する木彫家。','伝統的な木彫技術を近代彫刻へつなげた。','近代の木彫家',2,'第9回レポート p230〜233'],
+['近代','黒田清輝','フランスで学び、日本の近代洋画の発展に貢献した画家。','外光派の画風を紹介し、洋画教育にも影響を与えた。','近代洋画・外光派',2,'第9回レポート p230〜233'],
+['近代','市川団十郎','歌舞伎の名優として知られる人物。','明治期の演劇界で活躍し、歌舞伎の近代化にも関わった。','歌舞伎の名優',2,'第9回レポート p230〜233'],
+['近代','帝国主義','強い国家が軍事力や経済力を背景に、植民地や勢力圏を拡大する考え方・政策。','19世紀後半から列強によるアジア・アフリカ進出が進んだ。','植民地・勢力圏の拡大',1,'第9回レポート p234〜237'],
+['近代','義和団事件','1900年前後、中国で外国勢力排斥を掲げる義和団を中心に起こった運動・事件。','列強の出兵を招き、清の弱体化が進んだ。','中国の反外国勢力運動',2,'第9回レポート p234〜237'],
+['近代','日露戦争','1904〜05年、日本とロシアの間で起こった戦争。','ポーツマス条約で講和し、日本は南満州などでの権益を得た。','1904〜05年／日本とロシア',1,'第9回レポート p234〜237'],
+['近代','韓国併合','1910年、日本が大韓帝国を併合した出来事。','朝鮮半島への植民地支配が始まり、植民地統治が進められた。','1910年',1,'第9回レポート p234〜237'],
+['近代','関東都督府','日露戦争後、日本が関東州などの統治を行うために設置した機関。','日本の大陸進出と植民地・租借地支配に関わった。','日露戦争後の関東州統治機関',3,'第9回レポート p234〜237'],
+['近代','辛亥革命','1911年に中国で起こり、清を倒して中華民国の成立につながった革命。','孫文らが関わり、アジアの近代史に大きな影響を与えた。','1911年／清の滅亡',1,'第9回レポート p234〜237'],
+// 大正・昭和
+['大正・昭和','第一次世界大戦','1914年に始まり、ヨーロッパを中心に世界各地へ広がった大規模な戦争。','日本は日英同盟を理由に連合国側で参戦し、国内では輸出や工業が発展した。','1914年／日本は連合国側',1,'第10回レポート p240〜269'],
+['大正・昭和','重化学工業化','鉄鋼・機械・化学などの重工業が発展し、産業構造が変化すること。','第一次世界大戦期に日本で進展し、工業化を進めた。','鉄鋼・機械・化学工業の発展',2,'第10回レポート p240〜244'],
+['大正・昭和','職業婦人','事務職や専門職など、職業を持って働く女性を指す語。','都市化や産業の発展とともに女性の就業機会が広がった。','職業を持つ女性',1,'第10回レポート p240〜244'],
+['大正・昭和','トーキー','音声を伴う映画。','無声映画から音声付き映画への転換を示す。','音声付き映画',1,'第10回レポート p240〜244'],
+['大正・昭和','柳田国男','日本の民俗学を確立した人物。','各地の農山漁村で民話や生活を調査し、民俗学の基礎を築いた。','日本の民俗学',1,'第10回レポート p240〜244'],
+['大正・昭和','米騒動','1918年、米価の高騰を背景に全国へ広がった民衆運動。','富山県の漁村の女性たちの行動をきっかけに広がり、寺内内閣の退陣につながった。','1918年／米価高騰',1,'第10回レポート p246〜249'],
+['大正・昭和','大正デモクラシー','大正期に広がった、民本主義や政党政治、社会運動など民主主義を求める動き。','普通選挙や政党政治を求める風潮が高まった。','大正期の民主主義的な動き',1,'第10回レポート p246〜249'],
+['大正・昭和','憲政の常道','政党内閣を基本とし、衆議院で多数を占める政党が内閣を組織する慣例。','大正末から昭和初期にかけての政党政治を表す言葉。','多数党が政権を担う慣例',2,'第10回レポート p246〜249'],
+['大正・昭和','金融恐慌','1927年に銀行の休業などが相次いで発生した金融危機。','震災手形問題などを背景に、取り付け騒ぎや銀行休業が広がった。','1927年／銀行休業・取り付け',2,'第10回レポート p246〜249'],
+['大正・昭和','二十一カ条の要求','1915年、日本が中国に対して示した権益拡大などを求める要求。','中国の主権を脅かす内容を含み、中国国内の反日感情を強めた。','1915年／日本から中国へ',1,'第10回レポート p250〜253'],
+['大正・昭和','五・四運動','1919年、中国で日本の対華政策などに反対して起こった学生・労働者らの運動。','ヴェルサイユ条約への反発を背景に、反帝国主義・民族運動として広がった。','1919年／中国の学生運動',1,'第10回レポート p250〜253'],
+['大正・昭和','ワシントン会議','1921〜22年、海軍軍縮や太平洋・中国問題を話し合った国際会議。','主力艦の保有制限などが決められた。','1921〜22年／海軍軍縮',1,'第10回レポート p250〜253'],
+['大正・昭和','日貨排斥運動','中国で日本製品の購入を拒否するなど、日本への経済的抵抗を行った運動。','日本の対中政策や軍事行動への反発の中で高まった。','日本製品をボイコット',2,'第10回レポート p250〜253'],
+['大正・昭和','金本位制','通貨価値を金と結びつける貨幣制度。','日本は1930年に金輸出を解禁したが、世界恐慌の影響などを受けた。','通貨と金の価値を結びつける制度',2,'第10回レポート p254〜257'],
+['大正・昭和','新興財閥','昭和恐慌期などに急成長した、従来の財閥とは異なる企業集団。','軍需や重工業などを背景に成長した。','昭和恐慌期に成長した企業集団',2,'第10回レポート p254〜257'],
+['大正・昭和','五・一五事件','1932年、海軍青年将校らが犬養毅首相を襲撃して殺害した事件。','政党政治への攻撃が強まり、政党内閣の時代が終わる転機となった。','1932年／犬養毅',1,'第10回レポート p254〜257'],
+['大正・昭和','二・二六事件','1936年、陸軍の青年将校らが起こしたクーデター未遂事件。','首都の政治中枢を襲撃し、軍部の政治的影響力が強まる一因となった。','1936年／陸軍青年将校',1,'第10回レポート p254〜257'],
+['大正・昭和','満州事変','1931年、関東軍が柳条湖事件をきっかけに軍事行動を拡大した出来事。','日本は満州を占領し、翌年に満州国を建国した。','1931年／関東軍',1,'第10回レポート p258〜261'],
+['大正・昭和','日中戦争','1937年に始まり、日中間で長期化した戦争。','盧溝橋事件をきっかけに全面戦争へ拡大した。','1937年／盧溝橋事件',1,'第10回レポート p258〜261'],
+['大正・昭和','国家総動員法','1938年に公布され、戦争遂行のため政府が人や物資を広く統制できるようにした法律。','議会の承認を経ずに勅令で統制を進めることが可能になった。','1938年／戦時統制',1,'第10回レポート p258〜261'],
+['大正・昭和','皇民化政策','植民地の人々に日本語や日本の習慣・国家への忠誠を強制した政策。','朝鮮などで日本への同化を進めるために行われた。','植民地で日本への同化を強制',2,'第10回レポート p258〜261'],
+// 戦後
+['戦後','マッカーサー','GHQの最高司令官として、戦後日本の占領政策を主導した人物。','日本の非軍事化・民主化を進める占領改革を指揮した。','GHQ最高司令官',1,'第11回レポート p270〜275'],
+['戦後','極東国際軍事裁判','第二次世界大戦後、戦争指導者らの責任を問うために東京で開かれた裁判。','いわゆる東京裁判。A級戦犯などが裁かれた。','東京裁判',1,'第11回レポート p270〜275'],
+['戦後','農地改革','戦後、地主制を解体するために政府が進めた農地制度の改革。','地主の小作地を政府が買い上げ、小作農に売り渡すことで自作農を増やした。','地主制の解体・自作農の増加',1,'第11回レポート p270〜275'],
+['戦後','日本国憲法','1946年に公布され、1947年に施行された日本の憲法。','国民主権・基本的人権の尊重・平和主義を基本原理とする。','三つの基本原理',1,'第11回レポート p270〜275'],
+['戦後','教育基本法','戦後の教育理念や教育制度の基本を定めた法律。','教育の機会均等や民主的な教育の理念を示した。','戦後教育の基本理念',2,'第11回レポート p270〜275'],
+['戦後','労働三法','労働組合法・労働関係調整法・労働基準法の総称。','労働者の団結や団体交渉、労働条件を整える戦後改革の法律。','組合・労働関係調整・基準',1,'第11回レポート p270〜275'],
+['戦後','二・一ゼネスト','1947年2月1日に計画されたが、GHQの命令で中止された大規模なゼネラル・ストライキ。','戦後の労働運動の高まりを示す出来事。','1947年2月1日／中止',2,'第11回レポート p270〜275'],
+['戦後','冷戦','第二次世界大戦後、アメリカを中心とする西側とソ連を中心とする東側が対立した状態。','直接の全面戦争は避けながら、軍事・政治・経済面で対立した。','アメリカ陣営とソ連陣営の対立',1,'第11回レポート p276〜279'],
+['戦後','北大西洋条約機構（NATO）','1949年に発足した、西側諸国の集団防衛機構。','冷戦下でアメリカや西ヨーロッパ諸国が安全保障のために結成した。','1949年／西側の集団防衛',2,'第11回レポート p276〜279'],
+['戦後','大韓民国','1948年に朝鮮半島南部に成立した国家。','北緯38度線を境に南側で成立した。','1948年／朝鮮半島南部',1,'第11回レポート p276〜279'],
+['戦後','朝鮮民主主義人民共和国','1948年に朝鮮半島北部に成立した国家。','北緯38度線を境に北側で成立した。','1948年／朝鮮半島北部',1,'第11回レポート p276〜279'],
+['戦後','朝鮮戦争','1950年に始まった、朝鮮半島を舞台とする戦争。','南北の対立にアメリカや中国などが関わり、1953年に休戦した。','1950年開始／1953年休戦',1,'第11回レポート p276〜279'],
+['戦後','警察予備隊','朝鮮戦争中の1950年に創設された、日本の治安・防衛組織。','のちの保安隊を経て、自衛隊につながる。','1950年創設／自衛隊の前身',2,'第11回レポート p276〜279'],
+['戦後','サンフランシスコ平和条約','1951年に調印され、翌年発効して日本の主権回復を実現した条約。','連合国による占領が終わり、日本が独立を回復した。','1951年調印・1952年発効',1,'第11回レポート p280〜285'],
+['戦後','日米安全保障条約','1951年に調印され、米軍の日本駐留などを定めた条約。','サンフランシスコ平和条約と同時期に結ばれ、戦後の日米関係の基礎となった。','米軍駐留を定める条約',1,'第11回レポート p280〜285'],
+['戦後','破壊活動防止法','1952年に制定され、暴力主義的破壊活動を規制することを目的とした法律。','冷戦下の国内政策や治安対策と関係する。','1952年／破壊活動の規制',3,'第11回レポート p280〜285'],
+['戦後','55年体制','1955年に保守合同で自由民主党が成立し、保守と革新の対立を軸に続いた政治体制。','自民党が長期にわたり政権を担う政治構造を指す。','1955年／保守合同',1,'第11回レポート p280〜285'],
+['戦後','安保闘争','日米安全保障条約の改定などに反対して展開された大規模な社会運動。','1960年の条約改定をめぐって、労働者・学生などが参加した。','1960年／安保条約改定反対',1,'第11回レポート p280〜285'],
+['戦後','アジア・アフリカ会議','1955年、インドネシアのバンドンで開かれた会議。','アジア・アフリカ諸国が植民地主義や国際協力について話し合った。','1955年／バンドン会議',1,'第11回レポート p280〜285'],
+['戦後','核拡散防止条約（NPT）','核兵器の保有国を増やさないことなどを目的とした条約。','1968年に調印され、核軍縮や原子力の平和利用も扱う。','1968年調印',2,'第11回レポート p280〜285'],
+['戦後','ヨーロッパ共同体（EC）','ヨーロッパ諸国の経済統合を進めた共同体。','のちの欧州連合（EU）につながる統合の枠組みとなった。','ヨーロッパの経済統合',2,'第11回レポート p280〜285'],
+['戦後','ベトナム戦争','冷戦下で北ベトナムと南ベトナムの間に起こり、アメリカも深く関与した戦争。','東南アジアで長期化し、国際社会に大きな影響を与えた。','冷戦下の東南アジアの戦争',1,'第11回レポート p280〜285'],
+['戦後','非核三原則','核兵器を「持たず、作らず、持ち込ませず」とする日本の基本方針。','1967年に佐藤栄作首相が表明した。','持たず・作らず・持ち込ませず',1,'第11回レポート p280〜285'],
+['戦後','沖縄返還協定','1971年に調印され、1972年の沖縄返還につながった協定。','沖縄の施政権が日本に返還された。','1971年調印／1972年返還',2,'第11回レポート p280〜285'],
+['中世','連歌','和歌の上の句と下の句を複数の人が次々に詠み連ねる文芸。','室町時代に流行し、複数人で句をつないで作品をつくった。','上の句と下の句を次々につなぐ',1,'第4回レポート p116〜122'],
+['中世','観阿弥','室町時代に猿楽を発展させ、能の基礎を築いた人物。','子の世阿弥とともに足利義満の保護を受けた。','世阿弥の父／能の祖',2,'第4回レポート p116〜122'],
+['中世','世阿弥','能を大成し、『風姿花伝』を著した人物。','足利義満の保護を受け、能の芸術性を高めた。','『風姿花伝』',1,'第4回レポート p116〜122'],
+['中世','風姿花伝','世阿弥が著した、能の修行や芸の心得を説く能楽書。','能の理論や芸のあり方をまとめた書物。','世阿弥の能楽書',2,'第4回レポート p116〜122'],
+['中世','東山文化','室町幕府第8代将軍足利義政の時代を中心に栄えた文化。','書院造や水墨画、茶の湯、華道などにつながる文化が発達した。','足利義政の時代',1,'第4回レポート p116〜122'],
+['中世','慈照寺銀閣','足利義政が建てた東山文化を代表する建築。','京都の慈照寺にある銀閣は、東山文化を象徴する建築の一つ。','東山文化の建築',1,'第4回レポート p116〜122'],
+['中世','雪舟','明に渡って水墨画を学び、独自の画風を確立した室町時代の画僧。','大内氏の保護を受け、山水画などで知られる。','明で水墨画を学んだ画僧',1,'第4回レポート p116〜122'],
+['中世','蓮如','浄土真宗（一向宗）の教えを広め、門徒の組織を立て直した僧。','吉崎などを拠点に布教し、各地に門徒を広げた。','一向宗の再興・布教',2,'第4回レポート p116〜122'],
+['中世','日親','室町時代の日蓮宗の僧。','京都の商工業者などに布教し、法華宗の広がりに関わった。','日蓮宗の布教',3,'第4回レポート p116〜122'],
+['中世','吉田兼倶','吉田神道を大成した室町時代の神道家。','仏教や儒教に対して神道を独自の立場に位置づけた。','吉田神道',3,'第4回レポート p116〜122'],
+['中世','神仏習合','日本の神々への信仰と仏教が結びついた考え方・信仰のあり方。','神社と寺院が結びつくなど、日本の宗教文化に大きな影響を与えた。','神道と仏教の結びつき',2,'第4回レポート p116〜122'],
+['中世','本地垂迹説','仏や菩薩が人々を救うために日本の神の姿で現れたとする考え方。','神仏習合を説明する代表的な考え方。','仏が神の姿で現れる',3,'第4回レポート p116〜122'],
+['近世','徳川家康','関ヶ原の戦いに勝利し、江戸幕府を開いた人物。','1603年に征夷大将軍となり、江戸に幕府を開いた。','1603年／江戸幕府',1,'第5回レポート p140〜144'],
+['近世','関ヶ原の戦い','1600年、徳川家康と石田三成らの勢力が戦った合戦。','家康側が勝利し、全国支配を確立する大きなきっかけとなった。','1600年／家康側が勝利',1,'第5回レポート p140〜144'],
+['近世','大坂の陣','1614〜15年、徳川家康が豊臣氏を滅ぼした戦い。','冬の陣・夏の陣を経て豊臣氏が滅亡し、幕府の支配が安定した。','1614〜15年／豊臣氏滅亡',1,'第5回レポート p140〜144'],
+['近世','幕藩体制','江戸幕府と各地の藩が、それぞれの領地・人民を支配する仕組み。','幕府を中心に大名が領地を治める近世の統治体制。','幕府と藩による支配',1,'第5回レポート p140〜144'],
+['近世','徳川家光','江戸幕府第3代将軍。','参勤交代を制度化するなど、幕藩体制の確立を進めた。','第3代将軍／参勤交代',1,'第5回レポート p140〜144'],
+['近世','武家諸法度','江戸幕府が大名統制のために定めた法令。','大名の行動や城の修築、婚姻などを規制した。','大名を統制する法令',1,'第5回レポート p142〜143'],
+['近世','京都所司代','江戸幕府が京都に置き、朝廷や西国大名などを監視・統制した役職。','朝廷の監視や京都周辺の治安維持を担当した。','京都で朝廷を監視',2,'第5回レポート p142〜143'],
+['近世','本末制度','寺院を本寺と末寺に分け、幕府が寺院を統制する仕組み。','江戸幕府は寺院の組織を整え、宗教界への統制を強めた。','本寺と末寺による寺院統制',2,'第5回レポート p142〜143'],
+['近世','老中','江戸幕府で将軍を補佐し、政務を統括した重職。','複数名が任命され、幕府の政治運営の中心を担った。','将軍を補佐する幕府の重職',1,'第5回レポート p142〜143'],
+['近世','大坂城代','江戸幕府が大坂に置き、西国の監視や大坂周辺の統治を担わせた役職。','西日本の大名や重要都市を監視する役割を持った。','大坂に置かれた幕府の役職',2,'第5回レポート p142〜143'],
+['近世','遠国奉行','江戸から離れた重要都市や地域を担当した幕府の奉行。','長崎・京都・大坂など、幕府の直轄地や重要地域の行政を担った。','遠方の重要地域を担当',3,'第5回レポート p142〜143'],
+['近世','町奉行','江戸や大坂などの都市で、町の行政・司法・警察を担当した役職。','都市住民の生活や治安に関わる行政を担った。','都市の行政・司法・警察',2,'第5回レポート p142〜143'],
+['近世','寛文文化','17世紀前半を中心に、京都の公家や知識人を担い手として栄えた文化。','落ち着きや優雅さを特徴とし、京都を中心に展開した。','17世紀前半／京都中心',2,'第5回レポート p144'],
+['近世','桂離宮','京都に造営された、数寄屋造の代表的な建築・庭園。','寛文文化を代表する建築として知られる。','数寄屋造の代表',2,'第5回レポート p144'],
+['近世','松永貞徳','江戸時代初期の俳人で、貞門俳諧を広めた人物。','俳諧を文芸として発展させた。','貞門俳諧',3,'第5回レポート p144'],
+['近世','朱子学','儒学の一派で、上下の秩序や道徳を重視した学問。','江戸幕府の政治理念や武士の学問として重視された。','上下の秩序・道徳を重視',1,'第5回レポート p144'],
+['近世','禁教令','江戸幕府がキリスト教の信仰や布教を禁止した法令・政策。','キリスト教徒の取り締まりを強め、海外との交流を統制する背景となった。','キリスト教を禁止',1,'第6回レポート p150〜154'],
+['近世','生糸','蚕の繭から取った糸で、江戸時代の対外貿易で重要な輸入品。','中国などから輸入され、糸割符制度による価格統制の対象となった。','蚕の繭から作る糸',2,'第6回レポート p150〜154'],
+['近世','絹織物','生糸を織ってつくる布。','江戸時代の海外貿易や国内の消費と関係した商品。','生糸から作る布',2,'第6回レポート p150〜154'],
+['近代','四民平等','明治政府が旧来の身分制度を改め、身分による差別をなくすことを目指した方針。','士農工商などの身分区分を廃止し、近代的な国民国家づくりを進めた。','明治初期の身分制度改革',1,'第8回レポート p196〜197'],
+['近代','秩禄処分','明治政府が士族に支給していた家禄・賞典禄を廃止した政策。','士族の特権をなくし、政府の財政負担を軽くする目的があった。','士族の家禄を廃止',2,'第8回レポート p196〜197'],
+['近代','国会期成同盟','国会開設を求める自由民権運動の団体。','全国の自由民権運動の結集に関わり、国会開設運動を進めた。','国会開設を求める団体',2,'第8回レポート p210〜217'],
+['近代','日清戦争','1894〜95年、日本と清の間で起こった戦争。','朝鮮をめぐる対立が背景にあり、日本の勝利後に下関条約が結ばれた。','1894〜95年／下関条約',1,'第9回レポート p222〜225'],
+['近代','日英同盟','1902年に日本とイギリスが結んだ同盟。','ロシアの東アジア進出を警戒する中で結ばれ、日露戦争期の外交に関係した。','1902年／日本とイギリス',2,'第9回レポート p234〜237'],
+['近代','ポーツマス条約','1905年、日露戦争を終結させるために結ばれた講和条約。','アメリカ大統領ルーズベルトの仲介で結ばれた。','1905年／日露戦争の講和',1,'第9回レポート p234〜237'],
+['大正・昭和','第二次世界大戦','1939年に始まり、世界各地へ拡大した大規模な戦争。','日本は1941年に太平洋戦争を開始し、1945年に敗戦した。','1939年開始／1945年終結',1,'第10回レポート p262〜268'],
+['大正・昭和','日独伊三国同盟','1940年、日本・ドイツ・イタリアが結んだ軍事同盟。','枢軸国の結びつきを強め、国際的な緊張を高めた。','1940年／日本・ドイツ・イタリア',1,'第10回レポート p262〜268'],
+['大正・昭和','東条英機','太平洋戦争開戦時の内閣総理大臣。','陸軍出身で、戦時体制のもとで首相を務めた。','太平洋戦争開戦時の首相',1,'第10回レポート p262〜268'],
+['大正・昭和','太平洋戦争','1941年12月、日本の真珠湾攻撃などをきっかけに始まった対米英戦争。','第二次世界大戦の一部として戦われ、1945年に日本が降伏した。','1941年12月開始',1,'第10回レポート p262〜268'],
+['大正・昭和','勤労動員','戦時中、学生や生徒などを工場などで働かせた制度・政策。','労働力不足を補うために行われ、戦争が長期化する中で拡大した。','戦時中の労働力確保',2,'第10回レポート p262〜268'],
+['大正・昭和','東京大空襲','1945年3月、東京が大規模な空襲を受けた出来事。','都市や住民の生活に大きな被害を与えた。','1945年3月',1,'第10回レポート p262〜268'],
+['大正・昭和','ポツダム宣言','1945年、連合国が日本に受諾を求めた降伏条件を示す宣言。','日本はこれを受諾し、第二次世界大戦・太平洋戦争の終結へ向かった。','1945年／日本の降伏条件',1,'第10回レポート p262〜268']
+];
+
+const BANK = RAW.map((r,i)=>({id:i+1,era:r[0],term:r[1],clue:r[2],explain:r[3],memory:r[4],level:r[5],source:r[6]}));
+const ERAS=[...new Set(BANK.map(x=>x.era))];
+const SOURCE_FILES=[
+['第2回','1000001049.png・1000001050.png・1000001051.png・1000001052.png','4枚'],
+['第3回','1000001053.png・1000001054.png・1000001055.png・1000001056.png','4枚'],
+['第4回','1000001057.png・1000001058.png・1000001059.png','3枚'],
+['第5回','1000001060.png・1000001061.png・1000001062.png・1000001063.png','4枚'],
+['第6回','1000001064.png','1枚'],
+['第7回','1000001068.png・1000001069.png・1000001070.png・1000001071.png','4枚'],
+['第8回','1000001072.png・1000001073.png・1000001074.png・1000001075.png','4枚'],
+['第9回','1000001076.png・1000001077.png・1000001078.png・1000001079.png','4枚'],
+['第10回','1000001081.png・1000001082.png・1000001083.png・1000001084.png','4枚'],
+['第11回','1000001085.png・1000001086.png・1000001087.png・1000001088.png','4枚']
+];
+
+// 読み仮名：授業で使う日本史用語・人名・制度名を優先して登録。
+// 読みが不確かなものは登録せず、推測でルビを付けない。
+const FURIGANA = {
+'大化の改新':'たいかのかいしん','中大兄皇子':'なかのおおえのおうじ','中臣鎌足':'なかとみのかまたり','天智天皇':'てんじてんのう','壬申の乱':'じんしんのらん','大海人皇子':'おおあまのおうじ','大友皇子':'おおとものおうじ','大宝律令':'たいほうりつりょう','班田収授法':'はんでんしゅうじゅほう','口分田':'くぶんでん','平城京':'へいじょうきょう','平安京':'へいあんきょう','元明天皇':'げんめいてんのう','藤原京':'ふじわらきょう','墾田永年私財法':'こんでんえいねんしざいほう','初期荘園':'しょきしょうえん','遣唐使':'けんとうし','校倉造':'あぜくらづくり','正倉院':'しょうそういん','行基':'ぎょうき','日本書紀':'にほんしょき','持統天皇':'じとうてんのう','万葉集':'まんようしゅう','健児の制':'こんでいのせい','郡司':'ぐんじ','蔵人頭':'くろうどのとう','最澄':'さいちょう','比叡山':'ひえいざん','延暦寺':'えんりゃくじ','天台宗':'てんだいしゅう','空海':'くうかい','高野山':'こうやさん','金剛峯寺':'こんごうぶじ','真言宗':'しんごんしゅう','院政':'いんせい','上皇':'じょうこう','白河上皇':'しらかわじょうこう','不輸の権':'ふゆのけん','不入の権':'ふにゅうのけん','荘園公領制':'しょうえんこうりょうせい','国衙領':'こくがりょう','棟梁':'とうりょう','中尊寺金色堂':'ちゅうそんじこんじきどう','奥州藤原氏':'おうしゅうふじわらし','平泉':'ひらいずみ','鳥獣戯画':'ちょうじゅうぎが','高山寺':'こうざんじ','源頼朝':'みなもとのよりとも','征夷大将軍':'せいいたいしょうぐん','御家人':'ごけにん','侍所':'さむらいどころ','守護':'しゅご','地頭':'じとう','流鏑馬':'やぶさめ','執権':'しっけん','後鳥羽上皇':'ごとばじょうこう','承久の乱':'じょうきゅうのらん','六波羅探題':'ろくはらたんだい','北条泰時':'ほうじょうやすとき','御成敗式目':'ごせいばいしきもく','元寇':'げんこう','文永の役':'ぶんえいのえき','弘安の役':'こうあんのえき','二毛作':'にもうさく','徳政令':'とくせいれい','鎌倉新仏教':'かまくらしんぶっきょう','専修念仏':'せんじゅねんぶつ','浄土宗':'じょうどしゅう','法然':'ほうねん','親鸞':'しんらん','一遍':'いっぺん','栄西':'えいさい','道元':'どうげん','日蓮':'にちれん','徒然草':'つれづれぐさ','兼好法師':'けんこうほうし','無常観':'むじょうかん','軍記物語':'ぐんきものがたり','平家物語':'へいけものがたり','入会地':'いりあいち','六斎市':'ろくさいいち','馬借':'ばしゃく','惣':'そう','寄合':'よりあい','正長の土一揆':'しょうちょうのつちいっき','近江':'おうみ','足利義政':'あしかがよしまさ','応仁の乱':'おうにんのらん','下剋上':'げこくじょう','戦国大名':'せんごくだいみょう','上杉謙信':'うえすぎけんしん','越後':'えちご','分国法':'ぶんこくほう','楽市・楽座':'らくいち・らくざ','織田信長':'おだのぶなが','豊臣秀吉':'とよとみひでよし','城下町':'じょうかまち','一向一揆':'いっこういっき','浄土真宗':'じょうどしんしゅう','倭寇':'わこう','種子島':'たねがしま','鉄砲':'てっぽう','大阪城':'おおさかじょう','国会期成同盟':'こっかいきせいどうめい','自由民権運動':'じゆうみんけんうんどう','日清戦争':'にっしんせんそう','清':'しん','下関条約':'しものせきじょうやく','日英同盟':'にちえいどうめい','日露戦争':'にちろせんそう','ポーツマス条約':'ポーツマスじょうやく','第二次世界大戦':'だいにじせかいたいせん','日独伊三国同盟':'にちどくいさんごくどうめい','東条英機':'とうじょうひでき','太平洋戦争':'たいへいようせんそう','勤労動員':'きんろうどういん','東京大空襲':'とうきょうだいくうしゅう','ポツダム宣言':'ポツダムせんげん','連合国':'れんごうこく','日本国憲法':'にほんこくけんぽう','国民主権':'こくみんしゅけん','基本的人権':'きほんてきじんけん','平和主義':'へいわしゅぎ','太政官':'だじょうかん','藤原氏':'ふじわらし','摂関政治':'せっかんせいじ','摂政':'せっしょう','関白':'かんぱく','藤原道長':'ふじわらのみちなが','藤原頼通':'ふじわらのよりみち','源氏物語':'げんじものがたり','紫式部':'むらさきしきぶ','枕草子':'まくらのそうし','清少納言':'せいしょうなごん','平将門':'たいらのまさかど','藤原純友':'ふじわらのすみとも','前九年の役':'ぜんくねんのえき','後三年の役':'ごさんねんのえき','保元の乱':'ほうげんのらん','平治の乱':'へいじのらん','平清盛':'たいらのきよもり','源義経':'みなもとのよしつね','壇ノ浦':'だんのうら','守護大名':'しゅごだいみょう','足利尊氏':'あしかがたかうじ','足利義満':'あしかがよしみつ','勘合貿易':'かんごうぼうえき','北山文化':'きたやまぶんか','東山文化':'ひがしやまぶんか','銀閣':'ぎんかく','金閣':'きんかく','南北朝':'なんぼくちょう','室町幕府':'むろまちばくふ','織豊政権':'しょくほうせいけん','太閤検地':'たいこうけんち','刀狩':'かたながり','文禄の役':'ぶんろくのえき','慶長の役':'けいちょうのえき','関ヶ原の戦い':'せきがはらのたたかい','徳川家康':'とくがわいえやす','江戸幕府':'えどばくふ','参勤交代':'さんきんこうたい','武家諸法度':'ぶけしょはっと','禁中並公家諸法度':'きんちゅうならびにくげしょはっと','島原の乱':'しまばらのらん','鎖国':'さこく','出島':'でじま','朱印船貿易':'しゅいんせんぼうえき','徳川吉宗':'とくがわよしむね','享保の改革':'きょうほうのかいかく','松平定信':'まつだいらさだのぶ','寛政の改革':'かんせいのかいかく','水野忠邦':'みずのただくに','天保の改革':'てんぽうのかいかく','田沼意次':'たぬまおきつぐ','日米和親条約':'にちべいわしんじょうやく','日米修好通商条約':'にちべいしゅうこうつうしょうじょうやく','領事裁判権':'りょうじさいばんけん','関税自主権':'かんぜいじしゅけん','黒船':'くろふね','ペリー':'ペリー','坂本龍馬':'さかもとりょうま','薩長同盟':'さっちょうどうめい','大政奉還':'たいせいほうかん','王政復古':'おうせいふっこ','戊辰戦争':'ぼしんせんそう','明治維新':'めいじいしん','廃藩置県':'はいはんちけん','地租改正':'ちそかいせい','徴兵令':'ちょうへいれい','学制':'がくせい','文明開化':'ぶんめいかいか','自由党':'じゆうとう','立憲改進党':'りっけんかいしんとう','大日本帝国憲法':'だいにほんていこくけんぽう','帝国議会':'ていこくぎかい','日露協約':'にちろきょうやく','韓国併合':'かんこくへいごう','第一次世界大戦':'だいいちじせかいたいせん','米騒動':'こめそうどう','原敬':'はらたかし','普通選挙法':'ふつうせんきょほう','治安維持法':'ちあんいじほう','満州事変':'まんしゅうじへん','五・一五事件':'ごいちごじけん','二・二六事件':'ににろくじけん','日中戦争':'にっちゅうせんそう','国家総動員法':'こっかそうどういんほう','真珠湾':'しんじゅわん','沖縄戦':'おきなわせん','原子爆弾':'げんしばくだん','日本降伏':'にほんこうふく','連合国軍総司令部':'れんごうこくぐんそうしれいぶ','極東国際軍事裁判':'きょくとうこくさいぐんじさいばん','農地改革':'のうちかいかく','財閥解体':'ざいばつかいたい','労働組合法':'ろうどうくみあいほう','新憲法':'しんけんぽう','サンフランシスコ平和条約':'サンフランシスコへいわじょうやく','日米安全保障条約':'にちべいあんぜんほしょうじょうやく','高度経済成長':'こうどけいざいせいちょう','沖縄返還':'おきなわへんかん','石油危機':'せきゆきき','律令国家':'りつりょうこっか','中央集権':'ちゅうおうしゅうけん','皇位':'こうい','即位':'そくい','刑罰':'けいばつ','行政':'ぎょうせい','制度':'せいど','遷都':'せんと','都城':'とじょう','開墾':'かいこん','永久私有':'えいきゅうしゆう','土地集積':'とちしゅうせき','使節':'しせつ','建築様式':'けんちくようしき','神代':'じんだい','正史':'せいし','和歌集':'わかしゅう','軍団':'ぐんだん','弓馬':'きゅうば','国府':'こくふ','機密文書':'きみつぶんしょ','密教':'みっきょう','荘園領主':'しょうえんりょうしゅ','租税':'そぜい','阿弥陀堂':'あみだどう','金箔':'きんぱく','建立':'こんりゅう','絵巻物':'えまきもの','擬人化':'ぎじんか','鎌倉幕府':'かまくらばくふ','主従関係':'しゅじゅうかんけい','軍事':'ぐんじ','警察':'けいさつ','御恩':'ごおん','奉公':'ほうこう','統率':'とうそつ','配流':'はいる','監視':'かんし','裁判':'さいばん','慣習':'かんしゅう','襲来':'しゅうらい','困窮':'こんきゅう','恩賞':'おんしょう','念仏':'ねんぶつ','随筆':'ずいひつ','定期市':'ていきいち','自治的':'じちてき','防衛':'ぼうえい','徳政':'とくせい','対立':'たいりつ','風潮':'ふうちょう','領国':'りょうごく','統治':'とうち','政策':'せいさく','特権':'とっけん','営業':'えいぎょう','商工業者':'しょうこうぎょうしゃ','商業':'しょうぎょう','発展':'はってん','海賊的':'かいぞくてき','沿岸':'えんがん','伝来':'でんらい','宣教師':'せんきょうし','天下統一':'てんかとういつ','築城':'ちくじょう','全国支配':'ぜんこくしはい','開設':'かいせつ','条約':'じょうやく','同盟':'どうめい','講和':'こうわ','宣言':'せんげん','受諾':'じゅだく','降伏':'こうふく','内閣総理大臣':'ないかくそうりだいじん','首相':'しゅしょう','戦時体制':'せんじたいせい','労働力不足':'ろうどうりょくぶそく','空襲':'くうしゅう','古代':'こだい','平安':'へいあん','中世':'ちゅうせい','近世':'きんせい','近代':'きんだい','戦後':'せんご','大正':'たいしょう','昭和':'しょうわ','明治':'めいじ','奈良時代':'ならじだい','平安時代':'へいあんじだい','鎌倉時代':'かまくらじだい','室町時代':'むろまちじだい','江戸時代':'えどじだい','明治時代':'めいじじだい',
+'日本史':'にほんし','学習':'がくしゅう','暗記':'あんき','復習':'ふくしゅう','正答率':'せいとうりつ','経験値':'けいけんち','出題':'しゅつだい','苦手':'にがて','時代':'じだい','図鑑':'ずかん','成績':'せいせき','実績':'じっせき','読み仮名':'よみがな','読み上げ':'よみあげ','選択肢':'せんたくし','解説':'かいせつ','問題文':'もんだいぶん','問題':'もんだい','演習':'えんしゅう','保存':'ほぞん','設定':'せってい','表示':'ひょうじ','習得':'しゅうとく','学習状況':'がくしゅうじょうきょう','重要語句':'じゅうようごく','総合':'そうごう','全範囲':'ぜんはんい','制限時間':'せいげんじかん','難易度':'なんいど','平均':'へいきん','回答':'かいとう','正解':'せいかい','不正解':'ふせいかい','復習問題':'ふくしゅうもんだい','用語':'ようご','説明':'せつめい','関連':'かんれん','人物':'じんぶつ','政治':'せいじ','文化':'ぶんか','経済':'けいざい','社会':'しゃかい','土地':'とち','人民':'じんみん','農民':'のうみん','貴族':'きぞく','武士':'ぶし','天皇':'てんのう','将軍':'しょうぐん','幕府':'ばくふ','朝廷':'ちょうてい','寺社':'じしゃ','年号':'ねんごう','年代':'ねんだい','戦争':'せんそう','改革':'かいかく','法律':'ほうりつ','権利':'けんり','制度':'せいど','発展':'はってん','特徴':'とくちょう','背景':'はいけい','影響':'えいきょう','目的':'もくてき','理由':'りゆう','結果':'けっか','確認':'かくにん','挑戦':'ちょうせん','記録':'きろく','音声':'おんせい','速度':'そくど','端末':'たんまつ','標準':'ひょうじゅん','自動':'じどう','選択':'せんたく','一覧':'いちらん','検索':'けんさく','分野':'ぶんや','参考':'さんこう','資料':'しりょう','出典':'しゅってん','資料集':'しりょうしゅう','教科書':'きょうかしょ','定期試験':'ていきしけん','定期テスト':'ていきテスト'
+};
+const FURIGANA_KEYS = Object.keys(FURIGANA).sort((a,b)=>b.length-a.length);
+const FURIGANA_PATTERN = new RegExp(FURIGANA_KEYS.map(x=>x.replace(/[.*+?^${}()|[\\]\\]/g,'\\$&')).join('|'),'g');
+function applyFurigana(root=document.body){
+  if(!root || !root.ownerDocument && root!==document.body)return;
+  const doc=root.ownerDocument||document;
+  const walker=doc.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(node){
+    const el=node.parentElement;
+    if(!el || !node.nodeValue || !FURIGANA_PATTERN.test(node.nodeValue)) { FURIGANA_PATTERN.lastIndex=0; return NodeFilter.FILTER_REJECT; }
+    FURIGANA_PATTERN.lastIndex=0;
+    if(el.closest('ruby,rt,script,style,textarea,option,[data-no-furigana]'))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){
+    const text=node.nodeValue;FURIGANA_PATTERN.lastIndex=0;
+    const frag=doc.createDocumentFragment();let last=0,m;
+    while((m=FURIGANA_PATTERN.exec(text))){
+      if(m.index>last)frag.append(doc.createTextNode(text.slice(last,m.index)));
+      const word=m[0],ruby=doc.createElement('ruby'),rt=doc.createElement('rt');
+      ruby.className='furigana';ruby.append(doc.createTextNode(word));rt.textContent=FURIGANA[word];ruby.append(rt);frag.append(ruby);last=m.index+word.length;
+    }
+    if(last<text.length)frag.append(doc.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag,node);
+  }
+}
+
+const STORAGE='historyQuestSave_v1';
+const DEFAULT={xp:0,total:0,correct:0,streak:0,bestStreak:0,stats:{},history:[],settings:{sound:true,motion:true,speechRate:1,speechVoice:'',furigana:true},reviewWins:0,bookmarks:[]};
+let save=loadSave(), session=null, currentIndex=0, sessionResults=[], currentQuestion=null, currentHints=0, hintPenalty=0, currentAnswered=false, currentCombo=0, maxCombo=0, lastResult=null, libraryEra='すべて';
+function loadSave(){try{const s=JSON.parse(localStorage.getItem(STORAGE));return s?{...structuredClone(DEFAULT),...s,stats:s.stats||{},history:s.history||[],settings:{...DEFAULT.settings,...s.settings},bookmarks:s.bookmarks||[]}:structuredClone(DEFAULT)}catch{return structuredClone(DEFAULT)}}
+function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(save))}catch{toast('保存できませんでした。ブラウザの保存容量を確認してください。')}}
+function level(){return Math.floor(save.xp/100)+1}function xpToNext(){return 100-(save.xp%100)}function accuracy(){return save.total?Math.round(save.correct/save.total*100):0}
+function qStat(q){return save.stats[q.id]||{seen:0,correct:0,wrong:0,last:0}}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nav(view){if(view!=='quiz'&&'speechSynthesis' in window)speechSynthesis.cancel();document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='home')renderHome();if(view==='cards')initCards();if(view==='review')renderReview();if(view==='library')renderLibrary();if(view==='stats')renderStats();if(view==='settings')renderSettings()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.view)));
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.classList.add('hidden'),2300)}
+function sound(kind){if(!save.settings.sound)return;try{const ctx=new (window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.value=kind==='good'?740:kind==='bad'?190:kind==='level'?980:420;g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.08,ctx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.18);o.start();o.stop(ctx.currentTime+.2);o.onended=()=>ctx.close()}catch{}}
+function getDifficulty(){const recent=save.history.slice(0,5);const recentAcc=recent.length?recent.reduce((n,x)=>n+x.pct,0)/recent.length:accuracy();if(save.total<5)return 1;if(recentAcc>=85&&save.streak>=3)return 3;if(recentAcc>=72)return 2;return 1}
+function autoCount(){if(save.total<5)return 10;const a=save.history.slice(0,3);const v=a.length?a.reduce((n,x)=>n+x.pct,0)/a.length:accuracy();return v<60?8:v>=88?12:10}
+function weakness(q){const s=qStat(q);if(!s.seen)return 30;const a=s.correct/s.seen;return s.wrong*5+(1-a)*16+(s.seen<2?5:0)}
+function generateQuestions(mode='training'){
+ let pool=[...BANK];if(mode==='review'){pool=pool.filter(q=>{const s=qStat(q);return s.wrong>0||(s.seen>=2&&s.correct/s.seen<.8)});if(!pool.length)pool=BANK.filter(q=>qStat(q).seen===0).slice(0,18);}
+ const recentAcc=save.history.slice(0,5);let target=getDifficulty();
+ if(mode==='full')target=0;
+ // 過去の正答率・苦手履歴・未挑戦の問題を優先しつつ時代を分散
+ pool=pool.map(q=>({q,weight:weakness(q)+(qStat(q).seen===0?12:0)+(mode==='training'&&q.level===target?8:0)}));
+ pool.sort((a,b)=>b.weight-a.weight);
+ const n=mode==='full'?Math.min(30,BANK.length):mode==='review'?Math.min(12,Math.max(6,pool.length)):autoCount();
+ const picked=[],eraCounts={};
+ while(pool.length&&picked.length<n){
+   let candidates=pool.slice(0,Math.min(pool.length,Math.max(14,n*3)));
+   candidates.sort((a,b)=>{const ca=eraCounts[a.q.era]||0,cb=eraCounts[b.q.era]||0;return (a.weight-ca*9+Math.random()*6)-(b.weight-cb*9+Math.random()*6)});
+   const take=candidates.pop();const ix=pool.findIndex(x=>x.q.id===take.q.id);if(ix>=0)pool.splice(ix,1);
+   picked.push(take.q);eraCounts[take.q.era]=(eraCounts[take.q.era]||0)+1;
+ }
+ return shuffle(picked);
+}
+function makeQuestion(q,index){
+ const same=BANK.filter(x=>x.era===q.era&&x.id!==q.id);
+ const other=BANK.filter(x=>x.era!==q.era&&x.id!==q.id);
+ let distractors=shuffle(same).slice(0,3);if(distractors.length<3)distractors=distractors.concat(shuffle(other).slice(0,3-distractors.length));
+ let opts=shuffle([q,...distractors]).slice(0,4);
+ let format=['4択','3択','穴埋め','関連語句'][index%4];
+ if(format==='3択'){const chosen=shuffle(distractors).slice(0,2);opts=shuffle([q,...chosen]);}
+ return {kind:'term',q,opts,format,prompt:format==='穴埋め'?`説明文の空欄に入る語句を選ぼう。\n${q.clue}\nこの説明に当てはまる用語は（　　　）。`:`次の説明に当てはまる語句は？\n${q.clue}`};
+}
+const SPECIAL=[
+{era:'古代',format:'○×',prompt:'大宝律令は701年に完成し、律と令を整えた。',correct:'正しい',explain:'正しい。律は刑罰、令は政治・行政制度などを定めた。',memory:'701年＝大宝律令。',level:1,source:'第2回レポート p34〜64'},
+{era:'古代',format:'○×',prompt:'平城京への遷都は794年である。',correct:'誤り',explain:'誤り。平城京は710年。794年は平安京への遷都。',memory:'710年＝平城京、794年＝平安京。',level:1,source:'第2回レポート p34〜64'},
+{era:'平安',format:'○×',prompt:'不輸の権とは、国司などの役人が荘園に立ち入って検田することを拒む権利である。',correct:'誤り',explain:'誤り。不輸の権は税を免れる権利。不入の権が役人の立ち入りを拒む権利。',memory:'不輸＝税、不入＝立ち入り。',level:2,source:'第3回レポート p65〜69'},
+{era:'中世',format:'○×',prompt:'御成敗式目は北条泰時が1232年に制定した。',correct:'正しい',explain:'正しい。武士社会の慣習や道理をもとにした基本法。',memory:'1232年・北条泰時。',level:1,source:'第3回レポート p86〜89'},
+{era:'中世',format:'○×',prompt:'応仁の乱は1467年に始まり、戦国時代へ向かう大きなきっかけとなった。',correct:'正しい',explain:'正しい。将軍家や守護大名の対立を背景に、京都を中心に長期化した。',memory:'1467年開始。',level:1,source:'第4回レポート p110〜113'},
+{era:'近世',format:'○×',prompt:'種子島には1549年にフランシスコ・ザビエルが来航し、鉄砲を伝えた。',correct:'誤り',explain:'誤り。鉄砲伝来は1543年の種子島。ザビエルの来日は1549年で、キリスト教を伝えた。',memory:'1543年＝鉄砲、1549年＝キリスト教。',level:1,source:'第5回レポート p123〜144'},
+{era:'近世',format:'○×',prompt:'太閤検地は豊臣秀吉が土地の面積や収穫高を調べ、石高で把握した政策である。',correct:'正しい',explain:'正しい。全国の田畑を統一的な基準で調査し、年貢徴収や支配の基礎とした。',memory:'秀吉・土地調査・石高。',level:1,source:'第5回レポート p123〜144'},
+{era:'近世',format:'○×',prompt:'島原の乱の後、幕府はキリスト教への警戒を弱め、海外との自由な貿易を認めた。',correct:'誤り',explain:'誤り。幕府はキリスト教への警戒を強め、対外統制を強化した。',memory:'島原の乱後は対外統制が強まる。',level:2,source:'第6回レポート p145〜147'},
+{era:'近代',format:'○×',prompt:'日米修好通商条約には領事裁判権の承認など、日本に不利な内容が含まれていた。',correct:'正しい',explain:'正しい。不平等条約で、関税自主権も十分に認められなかった。',memory:'1858年／領事裁判権・関税自主権。',level:1,source:'第8回レポート p187〜191'},
+{era:'近代',format:'○×',prompt:'廃藩置県は1871年に行われ、藩を廃止して府県を置いた。',correct:'正しい',explain:'正しい。地方を中央政府の統制下に置き、中央集権化を進めた。',memory:'1871年＝廃藩置県。',level:1,source:'第8回レポート p192〜197'},
+{era:'大正・昭和',format:'○×',prompt:'五・一五事件は1936年に起こり、陸軍青年将校が中心となった。',correct:'誤り',explain:'誤り。五・一五事件は1932年、二・二六事件は1936年。',memory:'1932年＝五・一五、1936年＝二・二六。',level:2,source:'第10回レポート p254〜257'},
+{era:'戦後',format:'○×',prompt:'日本国憲法の三つの基本原理は、国民主権・基本的人権の尊重・平和主義である。',correct:'正しい',explain:'正しい。日本国憲法を学ぶときの最重要ポイント。',memory:'国民主権・人権・平和。',level:1,source:'第11回レポート p270〜275'},
+{era:'古代',format:'年代順',prompt:'次の出来事を古い順に並べたものを選ぼう。',options:['大化の改新 → 壬申の乱 → 大宝律令 → 平城京','壬申の乱 → 大化の改新 → 平城京 → 大宝律令','大宝律令 → 大化の改新 → 壬申の乱 → 平城京','平城京 → 大宝律令 → 壬申の乱 → 大化の改新'],correct:'大化の改新 → 壬申の乱 → 大宝律令 → 平城京',explain:'645年の大化の改新、672年の壬申の乱、701年の大宝律令、710年の平城京の順。',memory:'645 → 672 → 701 → 710。',level:2,source:'第2回レポート p34〜64'},
+{era:'近世',format:'年代順',prompt:'幕末から明治初期の出来事を古い順に並べたものを選ぼう。',options:['日米和親条約 → 日米修好通商条約 → 戊辰戦争 → 廃藩置県','日米修好通商条約 → 日米和親条約 → 廃藩置県 → 戊辰戦争','戊辰戦争 → 日米和親条約 → 日米修好通商条約 → 廃藩置県','日米和親条約 → 戊辰戦争 → 日米修好通商条約 → 廃藩置県'],correct:'日米和親条約 → 日米修好通商条約 → 戊辰戦争 → 廃藩置県',explain:'1854年の日米和親条約、1858年の日米修好通商条約、1868年開始の戊辰戦争、1871年の廃藩置県。',memory:'1854 → 1858 → 1868 → 1871。',level:3,source:'第8回レポート p187〜197'},
+{era:'大正・昭和',format:'年代順',prompt:'昭和初期の事件を古い順に並べたものを選ぼう。',options:['満州事変 → 五・一五事件 → 二・二六事件 → 日中戦争','五・一五事件 → 満州事変 → 日中戦争 → 二・二六事件','二・二六事件 → 満州事変 → 五・一五事件 → 日中戦争','満州事変 → 二・二六事件 → 五・一五事件 → 日中戦争'],correct:'満州事変 → 五・一五事件 → 二・二六事件 → 日中戦争',explain:'1931年の満州事変、1932年の五・一五事件、1936年の二・二六事件、1937年の日中戦争の順。',memory:'1931 → 1932 → 1936 → 1937。',level:3,source:'第10回レポート p254〜261'},
+{era:'戦後',format:'組み合わせ',prompt:'次の条約・出来事と年の組み合わせとして正しいものを選ぼう。',options:['サンフランシスコ平和条約―1951年調印／1952年発効','サンフランシスコ平和条約―1945年調印／1946年発効','沖縄返還協定―1955年調印／1956年返還','核拡散防止条約―1951年調印／1952年発効'],correct:'サンフランシスコ平和条約―1951年調印／1952年発効',explain:'サンフランシスコ平和条約で日本は主権を回復した。沖縄返還は1972年、NPTは1968年調印。',memory:'主権回復＝1952年。',level:2,source:'第11回レポート p280〜285'},
+{era:'近世',format:'組み合わせ',prompt:'江戸時代の改革と将軍の組み合わせとして正しいものを選ぼう。',options:['享保の改革―徳川吉宗','享保の改革―徳川家康','寛政の改革―徳川吉宗','天保の改革―田沼意次'],correct:'享保の改革―徳川吉宗',explain:'徳川吉宗は第8代将軍で、享保の改革を行った。寛政の改革は松平定信、天保の改革は水野忠邦。',memory:'吉宗＝享保、定信＝寛政、忠邦＝天保。',level:2,source:'第7回レポート p166〜186'}
+];
+function startSession(mode='training',custom=null){
+ const qs=custom||generateQuestions(mode);if(!qs.length){toast('今は復習する問題がありません。まずトレーニングを進めよう！');return}
+ let mixed=qs.map((q,i)=>(q&&(q.kind==='term'||q.format)?q:makeQuestion(q,i)));
+ const specialCount=Math.min(Math.round(qs.length*.18),Math.floor(qs.length/4));
+ const specials=shuffle(SPECIAL).slice(0,specialCount);
+ const slots=shuffle([...Array(mixed.length).keys()]).slice(0,specials.length);
+ slots.forEach((slot,i)=>{mixed[slot]=specials[i]});
+ if(mode==='full')mixed=mixed.slice(0,30);
+ session={mode,questions:mixed,started:Date.now(),target:mixed.length};currentIndex=0;sessionResults=[];hintPenalty=0;currentCombo=0;maxCombo=0;showQuiz();nav('quiz');renderQuestion();
+}
+function showQuiz(){document.getElementById('quizEmpty').classList.add('hidden');document.getElementById('quizStage').classList.remove('hidden');}
+function renderQuestion(){
+ stopSpeak();currentAnswered=false;currentHints=0;currentQuestion=session.questions[currentIndex];
+ const item=currentQuestion.q||null;let era=currentQuestion.era||(item&&item.era)||'総合';
+ document.getElementById('questionEra').textContent=era;
+ document.getElementById('questionText').textContent=currentQuestion.prompt;
+ document.getElementById('quizTitle').textContent=session.mode==='review'?'苦手問題の復習':session.mode==='full'?'全範囲チャレンジ':'トレーニング';
+ document.getElementById('quizSubtitle').textContent=`正答率に合わせた出題 · ${session.questions.length}問を自動選出`;
+ document.getElementById('quizProgressText').textContent=`${currentIndex+1} / ${session.questions.length}`;
+ document.getElementById('quizProgressBar').style.width=`${(currentIndex/session.questions.length)*100}%`;
+ const diff=item?item.level:(currentQuestion.level||2);const diffName=['','EASY','NORMAL','CHALLENGE'][diff]||'NORMAL';
+ document.getElementById('difficultyTag').textContent=diffName;document.getElementById('formatTag').textContent=currentQuestion.format||'4択';document.getElementById('comboTag').textContent=`COMBO ×${currentCombo}`;
+ document.getElementById('feedback').className='feedback hidden';document.getElementById('feedback').innerHTML='';document.getElementById('hintBox').classList.add('hidden');document.getElementById('hintBox').textContent='';document.getElementById('hintButton').disabled=false;document.getElementById('hintButton').textContent='💡 ヒントを見る';document.getElementById('nextButton').disabled=true;document.getElementById('nextButton').textContent=currentIndex===session.questions.length-1?'結果を見る →':'次の問題へ →';
+ let options=currentQuestion.options||currentQuestion.opts.map(o=>o.term);options=shuffle(options);currentQuestion.renderedOptions=options;
+ const area=document.getElementById('choices');area.innerHTML='';options.forEach((option,i)=>{const b=document.createElement('button');b.className='choice';b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${escapeHTML(option)}</span>`;b.addEventListener('click',()=>answer(option,b));area.appendChild(b)});syncBookmarkButtons();
+}
+function correctAnswer(){return currentQuestion.kind==='term'?currentQuestion.q.term:currentQuestion.correct}
+function answer(option,button){if(currentAnswered)return;stopSpeak();currentAnswered=true;const correct=option===correctAnswer();const all=[...document.querySelectorAll('.choice')];all.forEach(b=>{b.disabled=true;const text=b.textContent.replace(/^[A-D]/,'').trim();if(text===correctAnswer())b.classList.add('correct');if(b===button&&!correct)b.classList.add('wrong')});
+ const q=currentQuestion.q;let delayedRepeat=null;if(!correct&&!currentQuestion.retryCount&&!currentQuestion.immediateAttempted&&session.mode!=='review'&&currentIndex<session.questions.length-1){delayedRepeat={...currentQuestion,retryCount:1,immediateAttempted:true};}
+ const id=q?q.id:('s'+SPECIAL.indexOf(currentQuestion));let st=qStat(q||{id:-1});if(q){st.seen++;st.last=Date.now();if(correct)st.correct++;else st.wrong++;save.stats[q.id]=st;}
+ save.total++;if(correct){save.correct++;currentCombo++;save.streak++;save.bestStreak=Math.max(save.bestStreak,save.streak);maxCombo=Math.max(maxCombo,currentCombo);let earned=20+(q?q.level:currentQuestion.level||2)*10+Math.min(20,currentCombo*2);earned=Math.max(0,earned);save.xp+=earned;sessionResults.push({correct:true,question:currentQuestion,answer:option,earned});sound(currentCombo>=3?'level':'good');if(level()>((save.xp-earned)/100|0)+1){sound('level');toast(`LEVEL UP! レベル ${level()} になった！`)} }
+ else{save.streak=0;currentCombo=0;sessionResults.push({correct:false,question:currentQuestion,answer:option,earned:0});sound('bad')}
+ if(session.mode==='training'&&currentIndex<session.questions.length-1){const recentPct=sessionResults.filter(x=>x.correct).length/sessionResults.length*100;const desired=recentPct>=85&&currentCombo>=2?3:recentPct<50?1:2;const rest=session.questions.slice(currentIndex+1);const getLv=x=>x.q?x.q.level:(x.level||2);rest.sort((a,b)=>Math.abs(getLv(a)-desired)-Math.abs(getLv(b)-desired)+(Math.random()-.5)*.25);session.questions.splice(currentIndex+1,rest.length,...rest)}
+ if(delayedRepeat){const minPos=Math.min(currentIndex+2,session.questions.length);const maxPos=Math.min(currentIndex+4,session.questions.length);const insertAt=minPos+Math.floor(Math.random()*(maxPos-minPos+1));session.questions.splice(insertAt,0,delayedRepeat);}
+ persist();updateTop();document.getElementById('comboTag').textContent=`COMBO ×${currentCombo}`;document.getElementById('quizProgressBar').style.width=`${((currentIndex+1)/session.questions.length)*100}%`;
+ const fb=document.getElementById('feedback');fb.className='feedback '+(correct?'good':'bad');
+ let exp=q?q.explain:currentQuestion.explain;let mem=q?q.memory:currentQuestion.memory;let src=q?q.source:currentQuestion.source;
+ let selectedDetail='';if(!correct&&q){const wrong= BANK.find(x=>x.term===option);selectedDetail=wrong?`<p class="selected-note">選んだ「${escapeHTML(option)}」は、${escapeHTML(wrong.clue)}</p>`:''}
+ const retryButton=!correct&&!currentQuestion.retryCount&&!currentQuestion.immediateAttempted?'<button class="btn primary" id="immediateRetry" type="button">↻ 今すぐもう一度挑戦</button>':'';
+ fb.innerHTML=`<h3>${correct?'✓ 正解！いい調子！':'✕ 惜しい！ここで覚えよう'}</h3><p><strong>正解：${escapeHTML(correctAnswer())}</strong></p>${selectedDetail}<div class="explainbox"><p>${escapeHTML(exp)}</p><p class="memory">覚えるポイント：${escapeHTML(mem||'キーワードと意味をセットで覚えよう。')}</p><p class="tiny">出典：${escapeHTML(src||'アップロード資料の該当範囲')}</p></div>${retryButton}`;
+ fb.classList.remove('hidden');const retry=document.getElementById('immediateRetry');if(retry)retry.addEventListener('click',retryCurrentNow);document.getElementById('nextButton').disabled=false;document.getElementById('hintButton').disabled=true;
+}
+function retryCurrentNow(){if(!currentAnswered||currentQuestion.retryCount||currentQuestion.immediateAttempted)return;currentQuestion.immediateAttempted=true;currentAnswered=false;currentHints=0;document.getElementById('feedback').classList.add('hidden');document.getElementById('hintBox').classList.add('hidden');document.getElementById('hintButton').disabled=false;document.getElementById('hintButton').textContent='💡 ヒントを見る';document.getElementById('nextButton').disabled=true;const choices=document.getElementById('choices');choices.innerHTML='';const options=shuffle(currentQuestion.options||currentQuestion.opts.map(o=>o.term));currentQuestion.renderedOptions=options;options.forEach((option,i)=>{const b=document.createElement('button');b.className='choice';b.innerHTML=`<span class="letter">${String.fromCharCode(65+i)}</span><span>${escapeHTML(option)}</span>`;b.addEventListener('click',()=>answer(option,b));choices.appendChild(b)});toast('同じ問題に再挑戦！さっきの解説を思い出そう。');}
+function useHint(){if(currentAnswered||currentHints>=2)return;currentHints++;hintPenalty+=10;const q=currentQuestion.q;const hint=q?q.memory:(currentQuestion.memory||'問題文の年代・人物・制度の目的に注目しよう。');const box=document.getElementById('hintBox');box.classList.remove('hidden');box.textContent=currentHints===1?`ヒント1：${hint}`:`ヒント2：正解は「${correctAnswer()}」。この用語と説明をセットで覚えよう。`;document.getElementById('hintButton').textContent=currentHints===1?'💡 もう一段階ヒント':'ヒント使用済み';if(currentHints>=2)document.getElementById('hintButton').disabled=true;toast('ヒント使用：今回のXPから10ポイント分を差し引きます')}
+function nextQuestion(){if(!currentAnswered)return;if(currentIndex<session.questions.length-1){currentIndex++;renderQuestion()}else finishSession()}
+function finishSession(){save.xp=Math.max(0,save.xp-hintPenalty);const total=sessionResults.length,correct=sessionResults.filter(x=>x.correct).length,pct=Math.round(correct/Math.max(1,total)*100),earned=Math.max(0,sessionResults.reduce((n,x)=>n+x.earned,0)-hintPenalty);const wrong=sessionResults.filter(x=>!x.correct);const previousPct=save.history.length?save.history[0].pct:null;const elapsedSec=Math.max(0,Math.round((Date.now()-session.started)/1000));lastResult={total,correct,pct,earned,wrong,mode:session.mode,date:Date.now(),combo:maxCombo,previousPct,elapsedSec};save.history.unshift({total,correct,pct,earned,date:Date.now(),mode:session.mode});save.history=save.history.slice(0,25);if(session.mode==='review')save.reviewWins+=correct;persist();document.getElementById('resultPercent').textContent=pct+'%';document.getElementById('resultBar').style.width=pct+'%';document.getElementById('resultCorrect').textContent=`${correct} / ${total}`;document.getElementById('resultXP').textContent='+'+earned;document.getElementById('resultTime').textContent=`${Math.floor(elapsedSec/60)}:${String(elapsedSec%60).padStart(2,'0')}`;document.getElementById('resultCombo').textContent=maxCombo;
+ document.getElementById('resultCaption').textContent=pct>=90?'すばらしい！かなり定着しているよ。':pct>=70?'いい調子！間違えたところを復習すればさらに伸びる。':pct>=50?'半分以上できたね。解説を読み、もう一度挑戦しよう。':'ここから伸ばそう。解説と復習で知識を積み上げよう。';
+ const areas=[...new Set(wrong.map(x=>x.question.era||(x.question.q&&x.question.q.era)||'総合'))];document.getElementById('resultAdvice').innerHTML=`<p>今回の正答率は <strong>${pct}%</strong>。${wrong.length?`間違えた問題は<strong>${wrong.length}問</strong>です。まずは間違いリストを復習してから、同じ問題に再挑戦しよう。`:'全問正解！次は少し難しい問題に挑戦してみよう。'}</p><p>今回の最高コンボは ${maxCombo}。${areas.length?`復習おすすめ分野：${areas.map(escapeHTML).join('・')}`:'全体的に安定しています。'}</p><p>${previousPct===null?'今回が最初の記録です。':`前回の正答率 ${previousPct}% から ${pct-previousPct>=0?'+' : ''}${pct-previousPct}ポイント。`}</p><p>回答時間：${Math.floor(elapsedSec/60)}分${elapsedSec%60}秒。XPはヒント使用分を差し引いて加算しました。</p>`;
+ const wl=document.getElementById('resultWrongList');wl.innerHTML=wrong.length?wrong.map(x=>{const q=x.question.q;return `<div class="reviewrow"><strong>${escapeHTML(q?q.term:x.question.correct)}</strong><p>あなたの回答：${escapeHTML(x.answer)}</p><p>${escapeHTML(q?q.explain:x.question.explain)}</p></div>`}).join(''):'<p class="muted">間違えた問題はありません。ナイス！</p>';
+ document.getElementById('resultRetryWrong').disabled=!wrong.length;document.getElementById('resultRetryWrong').textContent=wrong.length?`間違えた${wrong.length}問をもう一度`:'間違いなし！';document.getElementById('quizStage').classList.add('hidden');document.getElementById('quizEmpty').classList.remove('hidden');nav('results');updateTop();sound(pct>=80?'level':'good');}
+function restartWrong(){if(!lastResult||!lastResult.wrong.length)return;const custom=lastResult.wrong.map(x=>x.question.kind==='term'?x.question.q:x.question);startSession('review',custom)}
+function updateTop(){document.getElementById('topLevel').textContent=level();document.getElementById('topXP').textContent=save.xp;document.getElementById('topStreak').textContent=save.streak;}
+function renderHome(){updateTop();document.getElementById('homeAccuracy').textContent=save.total?accuracy()+'%':'—';document.getElementById('homeAnswered').textContent=save.total?`${save.correct}/${save.total}問正解`:'まだ記録がありません';document.getElementById('homeXP').textContent=save.xp+' XP';document.getElementById('homeNextLevel').textContent=`次のレベルまで ${xpToNext()} XP`;const mastered=BANK.filter(q=>{const s=qStat(q);return s.seen>=2&&s.correct/s.seen>=.8}).length;const weak=BANK.filter(q=>{const s=qStat(q);return s.wrong>0||(s.seen>=2&&s.correct/s.seen<.8)}).length;document.getElementById('homeMastered').textContent=mastered;document.getElementById('homeWeak').textContent=weak;
+ document.getElementById('eraProgress').innerHTML=ERAS.map(e=>{const list=BANK.filter(q=>q.era===e);const seen=list.filter(q=>qStat(q).seen).length;const masteredEra=list.filter(q=>{const s=qStat(q);return s.seen>=2&&s.correct/s.seen>=.8}).length;const pct=Math.round(masteredEra/list.length*100);return `<div class="era-row"><span>${e}</span><div class="progress"><span style="width:${pct}%"></span></div><span class="pct">${masteredEra}/${list.length}</span></div>`}).join('');
+ const weakItems=BANK.map(q=>({q,w:weakness(q)})).sort((a,b)=>b.w-a.w).slice(0,4);document.getElementById('recommendations').innerHTML=weakItems.map(({q})=>`<div class="mini-item"><span>${escapeHTML(q.term)} <small class="muted">${q.era}</small></span><span class="tag ${qStat(q).seen?'gold':'cyan'}">${qStat(q).seen?'復習':'未挑戦'}</span></div>`).join('');}
+function renderReview(){const weak=BANK.filter(q=>{const s=qStat(q);return s.wrong>0||(s.seen>=2&&s.correct/s.seen<.8)}).sort((a,b)=>weakness(b)-weakness(a));document.getElementById('reviewCount').textContent=weak.length;const topEra=ERAS.map(e=>({e,n:weak.filter(q=>q.era===e).length})).sort((a,b)=>b.n-a.n)[0];document.getElementById('reviewEra').textContent=topEra&&topEra.n?topEra.e:'—';document.getElementById('reviewWins').textContent=save.reviewWins;document.getElementById('reviewStartBtn').disabled=!weak.length;document.getElementById('reviewStartBtn').textContent=weak.length?'復習テスト開始':'復習対象なし';document.getElementById('reviewList').innerHTML=weak.length?weak.slice(0,30).map(q=>{const s=qStat(q);return `<div class="mini-item"><span><strong>${escapeHTML(q.term)}</strong><br><small class="muted">${q.era} · ${s.wrong}回間違い · ${s.correct}/${s.seen}正解</small></span><span class="tag gold">復習</span></div>`}).join(''):'<p class="muted">今は苦手問題がありません。トレーニングを進めると、ここに復習対象が表示されます。</p>'}
+function renderLibrary(){document.getElementById('libraryCount').textContent=BANK.length+'語';const filters=['すべて',...ERAS];document.getElementById('eraFilters').innerHTML=filters.map(e=>`<button class="${libraryEra===e?'active':''}" data-era="${escapeHTML(e)}">${escapeHTML(e)}</button>`).join('');document.querySelectorAll('#eraFilters button').forEach(b=>b.addEventListener('click',()=>{libraryEra=b.dataset.era;renderLibrary()}));const search=document.getElementById('librarySearch').value.trim().toLowerCase();const list=BANK.filter(q=>(libraryEra==='すべて'||q.era===libraryEra)&&(!search||`${q.term} ${q.clue} ${q.explain} ${q.era}`.toLowerCase().includes(search)));document.getElementById('libraryGrid').innerHTML=list.map(q=>{const s=qStat(q),pct=s.seen?Math.round(s.correct/s.seen*100):null;return `<div class="termcard"><span class="tag">${escapeHTML(q.era)}</span> <strong>${escapeHTML(q.term)}</strong><p>${escapeHTML(q.explain)}</p><div class="toolbar-line"><small>${escapeHTML(q.source)} · ${pct===null?'未挑戦':`正答率 ${pct}%`}</small><button class="btn small read-btn" data-speak-id="${q.id}">🔊 聞く</button><button class="bookmark ${(save.bookmarks||[]).includes(q.id)?'on':''}" data-bookmark-id="${q.id}">${(save.bookmarks||[]).includes(q.id)?'★ 保存済み':'☆ 保存'}</button></div></div>`}).join('')||'<p class="muted">該当する用語がありません。</p>';document.querySelectorAll('[data-speak-id]').forEach(b=>b.onclick=()=>{const card=b.closest('.termcard');if(card)speakElements([card.querySelector('.tag'),card.querySelector('strong'),card.querySelector('p')],'。')});document.querySelectorAll('[data-bookmark-id]').forEach(b=>b.onclick=()=>{toggleBookmark(BANK.find(x=>x.id===Number(b.dataset.bookmarkId)));renderLibrary()})}
+function renderStats(){updateTop();document.getElementById('statAnswered').textContent=save.total;document.getElementById('statCorrect').textContent=save.correct;document.getElementById('statBest').textContent=save.history.length?Math.max(...save.history.map(x=>x.pct))+'%':'—';document.getElementById('statCombo').textContent=save.bestStreak;document.getElementById('statsEra').innerHTML=ERAS.map(e=>{const list=BANK.filter(q=>q.era===e),seen=list.filter(q=>qStat(q).seen);const n=seen.reduce((x,q)=>x+qStat(q).correct,0),d=seen.reduce((x,q)=>x+qStat(q).seen,0),p=d?Math.round(n/d*100):0;return `<div style="margin:12px 0"><div class="mini-item"><span>${e}</span><strong>${d?p+'%':'—'}</strong></div><div class="chartbar"><span style="width:${p}%"></span></div></div>`}).join('');const achievements=[['初陣','最初の問題に回答',save.total>=1],['10問突破','合計10問以上に回答',save.total>=10],['コンボマスター','5問連続正解',save.bestStreak>=5],['学習者','合計50問以上に回答',save.total>=50],['高精度','テストで正答率90%以上',save.history.some(x=>x.pct>=90)],['苦手克服','復習問題で正解',save.reviewWins>=1],['全範囲に挑戦','全時代の問題に回答',ERAS.every(e=>BANK.filter(q=>q.era===e).some(q=>qStat(q).seen>0))],['用語マスター','20語以上を習得',BANK.filter(q=>qStat(q).seen>=2&&qStat(q).correct/qStat(q).seen>=.8).length>=20]];document.getElementById('achievements').innerHTML=achievements.map(a=>`<div class="mini-item"><span>${a[2]?'🏆':'🔒'} ${a[0]}<br><small class="muted">${a[1]}</small></span><span class="tag ${a[2]?'good':''}">${a[2]?'達成':'未達成'}</span></div>`).join('');document.getElementById('historyList').innerHTML=save.history.length?save.history.slice(0,10).map(x=>`<div class="mini-item"><span>${new Date(x.date).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}<br><small class="muted">${x.mode==='review'?'復習':x.mode==='full'?'全範囲':'トレーニング'} · ${x.correct}/${x.total}問正解</small></span><strong>${x.pct}%</strong></div>`).join(''):'<p class="muted">まだテスト結果がありません。</p>'}
+function renderSettings(){document.getElementById('speechRate').value=String(save.settings.speechRate||1);document.getElementById('soundToggle').textContent=save.settings.sound?'ON':'OFF';document.getElementById('motionToggle').textContent=save.settings.motion?'ON':'OFF';const ft=document.getElementById('furiganaToggle');if(ft)ft.textContent=`読み仮名：${save.settings.furigana===false?'非表示':'表示'}`;document.getElementById('sourceList').innerHTML=SOURCE_FILES.map(s=>`<div class="mini-item"><span><strong>${s[0]}レポート</strong><br><small class="muted">${s[1]}</small></span><span class="tag">${s[2]}</span></div>`).join('')+'<div class="mini-item"><strong>合計</strong><span class="tag cyan">36枚</span></div>';refreshSpeechVoices()}
+function modal(title,text,ok){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('confirmModal').classList.remove('hidden');document.getElementById('modalOK').onclick=()=>{document.getElementById('confirmModal').classList.add('hidden');ok()};document.getElementById('modalCancel').onclick=()=>document.getElementById('confirmModal').classList.add('hidden')}
+
+// 音声読み上げ：データを再構成せず、実際に画面へ表示されている文章を読む。
+// ruby の場合は rt（読み仮名）を使うため、漢字とふりがなを二重に読み上げない。
+let speechUtterance=null, speechJob=0;
+function getSpeechText(node){
+  if(!node)return '';
+  if(node.nodeType===Node.TEXT_NODE)return node.nodeValue||'';
+  if(node.nodeType!==Node.ELEMENT_NODE && node.nodeType!==Node.DOCUMENT_FRAGMENT_NODE)return '';
+  if(node.nodeType===Node.ELEMENT_NODE){
+    if(node.classList?.contains('hidden')||node.hidden||node.getAttribute('aria-hidden')==='true')return '';
+    if(node.tagName==='RUBY'){
+      const reading=[...node.children].find(x=>x.tagName==='RT');
+      if(reading)return reading.textContent||'';
+    }
+    if(['SCRIPT','STYLE','BUTTON','INPUT','SELECT','TEXTAREA','OPTION'].includes(node.tagName))return '';
+    if(node.tagName==='BR')return '。';
+  }
+  return [...node.childNodes].map(getSpeechText).join('');
+}
+function speechFromElements(nodes,separator='。'){
+  return nodes.map(getSpeechText).map(x=>x.trim()).filter(Boolean).join(separator);
+}
+function splitForSpeech(text,max=125){
+  const result=[];let rest=String(text||'');
+  while(rest.length>max){
+    let cut=-1;
+    for(const mark of ['。','！','？','!','?','\n','、','，',',',' ']){
+      const at=rest.lastIndexOf(mark,max);
+      if(at>=Math.floor(max*.48))cut=Math.max(cut,at+mark.length);
+    }
+    if(cut<1)cut=max;
+    result.push(rest.slice(0,cut));rest=rest.slice(cut);
+  }
+  if(rest)result.push(rest);
+  return result;
+}
+function currentJapaneseVoice(){
+  const voices=speechSynthesis.getVoices().filter(v=>/^ja([_-]|$)/i.test(v.lang));
+  const chosen=save.settings.speechVoice||'';
+  if(chosen){const exact=voices.find(v=>v.voiceURI===chosen);if(exact)return exact;}
+  return voices.find(v=>/^ja[-_]JP$/i.test(v.lang)&&/nanami|keita|ichiro|haruka|ayumi|natural/i.test(v.name))
+    ||voices.find(v=>/^ja[-_]JP$/i.test(v.lang)&&v.localService)
+    ||voices.find(v=>/^ja[-_]JP$/i.test(v.lang))||voices[0]||null;
+}
+function setVoiceStatus(message){const el=document.getElementById('voiceStatus');if(el)el.textContent=message;}
+function speak(text,rate){
+  if(!('speechSynthesis' in window)){toast('このブラウザは読み上げに対応していません');return;}
+  const source=String(text||'').trim();if(!source){toast('読み上げる文章が見つかりません');return;}
+  speechJob++;const job=speechJob;speechSynthesis.cancel();
+  const chunks=splitForSpeech(source);let index=0,failed=false;
+  const voice=currentJapaneseVoice();
+  function playNext(){
+    if(job!==speechJob)return;
+    if(index>=chunks.length){setVoiceStatus('読み上げが終わりました。表示中の文章を最後まで読みました。');return;}
+    const u=new SpeechSynthesisUtterance(chunks[index++]);u.lang='ja-JP';u.rate=rate||Number(save.settings.speechRate)||1;u.pitch=1;
+    if(voice)u.voice=voice;
+    u.onstart=()=>setVoiceStatus(`🔊 読み上げ中…（${index}/${chunks.length}）`);
+    u.onend=playNext;
+    u.onerror=(event)=>{if(job!==speechJob)return;failed=true;setVoiceStatus('音声の再生が途中で止まりました。別の日本語音声を選ぶか、速度を下げてください。');};
+    speechUtterance=u;speechSynthesis.speak(u);
+  }
+  setVoiceStatus(voice?`使用音声：${voice.name}`:'日本語音声が見つからないため、端末の標準音声で再生します。');
+  playNext();
+}
+function speakElements(nodes,separator='。'){speak(speechFromElements(nodes,separator));}
+function quizSpeech(){
+  const nodes=[document.getElementById('questionEra'),document.getElementById('questionText')];
+  const choices=[...document.querySelectorAll('#choices .choice')];
+  if(choices.length){
+    const optionText=choices.map(btn=>{
+      const letter=getSpeechText(btn.querySelector('.letter'));
+      const answer=getSpeechText(btn.querySelector('span:not(.letter)'));
+      return `選択肢${letter}。${answer}`;
+    }).join('。');
+    nodes.push({nodeType:Node.TEXT_NODE,nodeValue:optionText});
+  }
+  const feedback=document.getElementById('feedback');if(feedback&&!feedback.classList.contains('hidden'))nodes.push(feedback);
+  const hint=document.getElementById('hintBox');if(hint&&!hint.classList.contains('hidden'))nodes.push(hint);
+  speakElements(nodes,'。');
+}
+function refreshSpeechVoices(){
+  const select=document.getElementById('speechVoice');if(!select||!('speechSynthesis' in window))return;
+  const old=save.settings.speechVoice||select.value||'';
+  const voices=speechSynthesis.getVoices().filter(v=>/^ja([_-]|$)/i.test(v.lang));
+  select.innerHTML='';
+  const automatic=new Option('自動選択（おすすめの日本語音声）','');select.add(automatic);
+  voices.forEach(v=>select.add(new Option(`${v.name}（${v.lang}${v.localService?'・端末内':'・オンライン'}）`,v.voiceURI)));
+  select.value=voices.some(v=>v.voiceURI===old)?old:'';
+  if(!voices.length)select.add(new Option('日本語音声が見つかりません','__none__'));
+}
+function stopSpeak(){speechJob++;if('speechSynthesis' in window)speechSynthesis.cancel();setVoiceStatus('読み上げを停止しました。')}
+function toggleBookmark(q){if(!q)return;const id=q.id;const a=save.bookmarks||[];save.bookmarks=a.includes(id)?a.filter(x=>x!==id):[...a,id];persist();syncBookmarkButtons();toast(save.bookmarks.includes(id)?'復習リストに追加しました':'復習リストから外しました')}
+function syncBookmarkButtons(){const q=currentQuestion&&currentQuestion.q;const b=document.getElementById('bookmarkQuestion');if(b&&q){const on=(save.bookmarks||[]).includes(q.id);b.classList.toggle('on',on);b.textContent=on?'★ 復習に保存':'☆ あとで復習'};const c=cardList[cardIndex];const cb=document.getElementById('cardBookmark');if(cb&&c){const on=(save.bookmarks||[]).includes(c.id);cb.classList.toggle('on',on);cb.textContent=on?'★ 保存済み':'☆ あとで復習'}}
+let cardList=[],cardIndex=0,cardFlipped=false;
+function initCards(){const era=document.getElementById('cardEra');if(era.options.length===1)ERAS.forEach(e=>era.add(new Option(e,e)));const selected=era.value||'すべて',mode=document.getElementById('cardMode').value||'all';cardList=BANK.filter(q=>(selected==='すべて'||q.era===selected)&&(mode==='all'||(mode==='weak'&&(qStat(q).seen<2||qStat(q).correct/Math.max(1,qStat(q).seen)<.8))||(mode==='bookmarks'&&(save.bookmarks||[]).includes(q.id))));if(!cardList.length&&mode!=='bookmarks')cardList=BANK.filter(q=>selected==='すべて'||q.era===selected);cardIndex=Math.min(cardIndex,Math.max(0,cardList.length-1));renderCard()}
+function renderCard(){const q=cardList[cardIndex];if(!q){document.getElementById('cardCounter').textContent='0 / 0';document.getElementById('cardTerm').textContent='保存したカードはありません';document.getElementById('cardBody').textContent='問題画面や暗記カードの「あとで復習」から追加できます。';document.getElementById('cardBody').classList.remove('hidden');document.getElementById('cardHint').textContent='';return;}cardFlipped=false;document.getElementById('cardCounter').textContent=`${cardIndex+1} / ${cardList.length}`;document.getElementById('cardEraTag').textContent=q.era;document.getElementById('cardTerm').textContent=q.term;document.getElementById('cardBody').textContent=q.clue+'\n\n'+q.explain;document.getElementById('cardBody').classList.add('hidden');document.getElementById('cardHint').textContent='タップまたはEnterで答えを見る';document.getElementById('cardProgressNote').textContent=`出典：${q.source} · ${qStat(q).seen?`挑戦 ${qStat(q).seen}回`:'まだ未挑戦'}`;syncBookmarkButtons()}
+function flipCard(){if(!cardList.length)return;cardFlipped=!cardFlipped;document.getElementById('cardBody').classList.toggle('hidden',!cardFlipped);document.getElementById('cardHint').textContent=cardFlipped?'答えを確認。次のカードへ進もう':'タップまたはEnterで答えを見る';document.getElementById('flipCard').textContent=cardFlipped?'問題に戻る':'答えを見る'}
+function moveCard(n){if(!cardList.length)return;cardIndex=(cardIndex+n+cardList.length)%cardList.length;renderCard();document.getElementById('flipCard').textContent='答えを見る'}
+function exportData(){const blob=new Blob([JSON.stringify(save,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='history-quest-backup.json';a.click();URL.revokeObjectURL(url);toast('バックアップを書き出しました')}
+function importData(file){const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||typeof x!=='object'||!x.stats)throw Error();save={...structuredClone(DEFAULT),...x,settings:{...DEFAULT.settings,...x.settings},bookmarks:x.bookmarks||[]};persist();renderHome();renderStats();renderReview();renderSettings();toast('学習データを読み込みました')}catch{toast('ファイル形式が正しくありません')}};r.readAsText(file)}
+
+// buttons
+document.getElementById('startTraining').onclick=()=>startSession('training');document.getElementById('startFull').onclick=()=>startSession('full');document.getElementById('startReview').onclick=()=>startSession('review');document.getElementById('emptyStart').onclick=()=>startSession('training');document.getElementById('reviewStartBtn').onclick=()=>startSession('review');document.getElementById('reviewStartBtn').addEventListener('click',()=>{});document.getElementById('hintButton').onclick=useHint;document.getElementById('nextButton').onclick=nextQuestion;document.getElementById('quitQuiz').onclick=()=>modal('学習を中断しますか？','このセッションの途中結果はテスト履歴には追加されません。学習済みの回答履歴は保存されています。',()=>{session=null;nav('home')});document.getElementById('resultRetryWrong').onclick=restartWrong;document.getElementById('resultsHome').onclick=()=>nav('home');document.getElementById('resultContinue').onclick=()=>startSession('training');document.getElementById('librarySearch').addEventListener('input',renderLibrary);document.getElementById('soundToggle').onclick=()=>{save.settings.sound=!save.settings.sound;persist();renderSettings();toast(`効果音 ${save.settings.sound?'ON':'OFF'}`)};document.getElementById('motionToggle').onclick=()=>{save.settings.motion=!save.settings.motion;document.body.style.scrollBehavior=save.settings.motion?'smooth':'auto';persist();renderSettings();toast(`アニメーション ${save.settings.motion?'ON':'OFF'}`)};document.getElementById('resetAsk').onclick=()=>modal('学習データをリセット','経験値・正答率・実績・履歴をすべて消去します。この操作は元に戻せません。',()=>{save=structuredClone(DEFAULT);persist();renderStats();renderHome();toast('学習データをリセットしました')});
+
+document.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='s'){e.preventDefault();document.getElementById('readQuestion').click()}if(e.key==='Escape')stopSpeak()});
+document.getElementById('readQuestion').onclick=()=>{if(!currentQuestion)return;quizSpeech()};
+document.getElementById('stopReading').onclick=stopSpeak;
+document.getElementById('bookmarkQuestion').onclick=()=>toggleBookmark(currentQuestion&&currentQuestion.q);
+document.getElementById('flashcard').onclick=flipCard;document.getElementById('flashcard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipCard()}};
+document.getElementById('flipCard').onclick=flipCard;document.getElementById('cardPrev').onclick=()=>moveCard(-1);document.getElementById('cardNext').onclick=()=>moveCard(1);document.getElementById('shuffleCards').onclick=()=>{cardList=shuffle(cardList);cardIndex=0;renderCard();toast('カードをシャッフルしました')};document.getElementById('cardEra').onchange=()=>{cardIndex=0;initCards()};document.getElementById('cardMode').onchange=()=>{cardIndex=0;initCards()};document.getElementById('readCard').onclick=()=>{const nodes=[document.getElementById('cardEraTag'),document.getElementById('cardTerm')];const body=document.getElementById('cardBody');if(body&&!body.classList.contains('hidden'))nodes.push(body);speakElements(nodes,'。')};document.getElementById('cardBookmark').onclick=()=>toggleBookmark(cardList[cardIndex]);
+document.getElementById('speechRate').onchange=e=>{save.settings.speechRate=Number(e.target.value);persist();toast('読み上げ速度を保存しました')};
+document.getElementById('speechVoice').onchange=e=>{save.settings.speechVoice=e.target.value;persist();if(e.target.value==='__none__'){save.settings.speechVoice='';persist()}toast('読み上げ音声を保存しました')};
+document.getElementById('testVoice').onclick=()=>speak('読み上げ音声の確認です。画面に表示されている日本史の用語や説明を、読み仮名に合わせて読み上げます。');
+document.getElementById('furiganaToggle').onclick=()=>{save.settings.furigana=save.settings.furigana===false;document.body.classList.toggle('furigana-off',save.settings.furigana===false);persist();renderSettings();toast(`読み仮名を${save.settings.furigana===false?'非表示':'表示'}にしました`)};
+document.getElementById('exportSave').onclick=exportData;document.getElementById('importSave').onclick=()=>document.getElementById('importFile').click();document.getElementById('importFile').onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''};
+
+
+// 初期表示・今後追加される画面テキストにも読み仮名を付ける。
+if(save.settings.furigana===false)document.body.classList.add('furigana-off');
+applyFurigana(document.body);
+const furiganaObserver=new MutationObserver(records=>{
+  for(const rec of records){
+    for(const node of rec.addedNodes){
+      if(node.nodeType===Node.TEXT_NODE){
+        const parent=node.parentElement;
+        if(parent&&!parent.closest('ruby,rt,script,style,textarea,option,[data-no-furigana]'))applyFurigana(parent);
+      }else if(node.nodeType===Node.ELEMENT_NODE && !node.closest('ruby,rt,script,style,textarea,option'))applyFurigana(node);
+    }
+  }
+});
+furiganaObserver.observe(document.body,{childList:true,subtree:true});
+if('speechSynthesis' in window){refreshSpeechVoices();speechSynthesis.onvoiceschanged=refreshSpeechVoices;}
+
+renderHome();renderReview();renderLibrary();renderStats();renderSettings();updateTop();
+</script>
+</body>
+</html>
